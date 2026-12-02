@@ -1656,6 +1656,8 @@ $('#hsearch').addEventListener('click',()=>go('search'));
 
 /* ================= 시작 ================= */
 let saved='home';try{saved=(history.state&&history.state.v)||SS.get(K.view)||'home'}catch(e){}
+/* 주소에 ?q=검색어 가 있으면(학교 연장통에서 찾아 들어온 경우) 사이트 검색 결과를 바로 엽니다. 주소의 q는 지웁니다. */
+try{const q=new URLSearchParams(location.search).get('q');if(q&&q.trim()){saved='search/'+encodeURIComponent(q.trim().slice(0,60));try{history.replaceState(null,'',location.pathname)}catch(e){}}}catch(e){}
 H('replaceState',{v:'home',d:0,guard:true});
 cur=saved;H('pushState',{v:cur,d:1});
 render();
