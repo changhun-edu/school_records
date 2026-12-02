@@ -1,1 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학교기록물 한눈에</title>
+<meta name="description" content="학교기록물 관리 지침을 풀어 쓴 교직원·기록물관리책임자용 안내. 시청각기록물 기안문 작성 도우미, 기록물 판별기, 연간 할 일 달력, 서식 제공.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EDF0; --paper:#FFFFFF; --ink:#1D2633; --ink2:#3F4B59; --mute:#6A7886;
+  --line:#D3DAE0; --line2:#B9C3CC;
+  --navy:#24406B; --navy2:#2F5288; --navyBg:#E4EAF3;
+  --seal:#C0392B; --sealBg:#F8E6E3;
+  --amber:#8A5A12; --amberBg:#F6EDDC;
+  --green:#2C6E4C; --greenBg:#E2F0E8;
+  --red:#C0392B; --redBg:#F8E6E3;
+  --gj:#6B4A8C; --gjBg:#EEE8F4;
+  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang","바탕",serif;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  --r:4px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--navy2)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #7FA2D6;outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
 
+/* 머리띠: 흰 종이 위 굵은 먹선 */
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2px solid var(--ink)}
+header.top .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;color:var(--ink);background:none;border:0;padding:0;text-align:left}
+.logo .lt{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:-.4px;line-height:1.15;display:block}
+.logo small{display:block;font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:2px}
+.spacer{flex:1}
+.gjchip{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line2);background:var(--paper);border-radius:999px;padding:5px 11px 5px 7px;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2)}
+.gjchip .sw{width:30px;height:18px;border-radius:9px;background:#C5CDD5;position:relative;transition:background .2s}
+.gjchip .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s}
+.gjchip.on{border-color:#C9B6DC;color:var(--gj)}
+.gjchip.on .sw{background:var(--gj)}
+.gjchip.on .sw::after{left:14px}
+main{padding:22px 0 48px}
+
+/* 글자 체계: 명조 제목 + 고딕 본문 */
+h1{font-family:var(--serif);font-size:27px;font-weight:700;line-height:1.4;margin:2px 0 10px;letter-spacing:-.6px}
+h2{font-family:var(--serif);font-size:20px;font-weight:700;margin:30px 0 10px;letter-spacing:-.3px}
+h3{font-size:16.5px;font-weight:800;margin:20px 0 8px}
+p{margin:6px 0 10px}
+.lead{color:var(--ink2);margin-bottom:18px;max-width:36em}
+.muted{color:var(--mute);font-size:14px}
+
+/* 되돌아가기 */
+.navrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.back{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:800;font-size:15px;line-height:1;padding:9px 15px 9px 11px;border-radius:999px;cursor:pointer}
+.back:hover{background:var(--ink);color:#fff}
+.back.home{border-color:var(--line2);color:var(--ink2)}
+.back.home:hover{background:var(--ink2);border-color:var(--ink2);color:#fff}
+
+/* 면: 종이 한 장. 그림자 없이 테두리로 */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:14px 0}
+.card h3:first-child,.card h2:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+
+/* 바로가기 타일: 기록물철 표지 (왼쪽 철끈 띠) */
+.tile{position:relative;display:block;text-align:left;width:100%;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:16px 16px 16px 30px;cursor:pointer;color:var(--ink)}
+.tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 14px),var(--navyBg);border-right:1.5px solid var(--ink)}
+.tile:hover{background:#F6F8FA}
+.tile b{display:block;font-size:17px;margin-bottom:3px}
+.tile span{color:var(--ink2);font-size:14px;line-height:1.55;display:block}
+.tile .ic{width:34px;height:34px;display:grid;place-items:center;margin-bottom:8px;color:var(--navy)}
+.tile.hero{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tile.hero::before{background:repeating-linear-gradient(180deg,rgba(255,255,255,.55) 0 2px,transparent 2px 14px),var(--seal);border-right-color:var(--ink)}
+.tile.hero:hover{background:#28344A}
+.tile.hero span{color:#C9D3DE}
+.tile.hero .ic{color:#fff}
+.path{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:20px 18px 20px 32px}
+.path .ic{margin:0;width:44px;height:44px}
+.path .go{color:var(--mute);font-size:24px}
+
+/* 표지 꼬리표 */
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:3px;background:var(--navyBg);color:var(--navy);margin-right:4px;vertical-align:1px;white-space:nowrap;border:1px solid transparent}
+.tag.ref{background:transparent;border-color:var(--line2);color:var(--mute);font-weight:600}
+.tag.gj{background:var(--gjBg);color:var(--gj)}
+/* 판정은 도장처럼: 테두리 글자 */
+.tag.ok{background:transparent;border:1.5px solid var(--green);color:var(--green)}
+.tag.no{background:transparent;border:1.5px solid var(--seal);color:var(--seal)}
+.tag.may{background:transparent;border:1.5px solid var(--amber);color:var(--amber)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;border-radius:var(--r);padding:9px 16px;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--navy2);border-color:var(--navy2)}
+.btn.ghost{background:var(--paper);color:var(--navy)}
+.btn.ghost:hover{background:var(--navyBg)}
+.btn.sm{padding:6px 11px;font-size:13px}
+.btn.danger{background:var(--paper);color:var(--seal);border-color:#E0AAA3}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+ul.clean{list-style:none;padding:0;margin:0}
+/* 실제 순서가 있는 내용만 번호 */
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:2px 0 10px 38px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border:1.5px solid var(--ink);border-radius:50%;color:var(--ink);font-size:13px;font-weight:800;display:grid;place-items:center;background:var(--paper)}
+.dots{padding-left:20px;margin:6px 0}
+.dots li{margin:3px 0}
+.note{border-left:4px solid var(--amber);background:var(--amberBg);padding:10px 14px;border-radius:0 var(--r) var(--r) 0;margin:12px 0;font-size:15px}
+.note.red{border-color:var(--seal);background:var(--sealBg)}
+.note.gj{border-color:var(--gj);background:var(--gjBg)}
+.note.green{border-color:var(--green);background:var(--greenBg)}
+.qa{border-top:1px solid var(--line);padding:11px 0}
+.qa:first-of-type{border-top:0;padding-top:0}
+.qa b{display:block}
+.qa .a{color:var(--ink2);margin-top:3px}
+
+/* 목록: 색인목록처럼 줄 그은 장부 */
+.list{background:var(--paper);border:1px solid var(--line2);border-radius:var(--r);margin:8px 0}
+.list a.row,.list button.row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:12px 16px;cursor:pointer;color:var(--ink);text-decoration:none;margin:0}
+.list .row:first-child{border-top:0}
+.list .row:hover{background:#F4F7F9}
+.list .row .t{flex:1;font-weight:700}
+.list .row .t small{display:block;color:var(--mute);font-size:13.5px;font-weight:400}
+.list .row .arr{color:var(--mute)}
+.secttl{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--ink);margin:26px 0 6px}
+
+.search{display:flex;gap:8px;margin:16px 0 6px}
+.search input{flex:1;border:1.5px solid var(--line2);background:var(--paper);border-radius:var(--r);padding:11px 14px;font-size:16px}
+.search input:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #7FA2D6;border-color:var(--navy2)}
+
+/* 입력 */
+.field{margin:14px 0}
+.field label.lb{display:block;font-weight:800;font-size:14px;margin-bottom:5px}
+.field label.lb em{font-style:normal;color:var(--seal);margin-left:2px}
+.field .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.field input[type=text],.field input[type=date],.field input[type=time],.field input[type=number],.field select,.field textarea{width:100%;border:1.5px solid var(--line2);background:#fff;border-radius:var(--r);padding:9px 12px;font-size:16px}
+.field textarea{min-height:70px;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--line2);background:#fff;border-radius:var(--r);padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
+.seg button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rowin{display:grid;gap:6px;margin:6px 0;align-items:center}
+.rowin.p3{grid-template-columns:1fr 1fr 1.4fr 34px}
+.rowin.p1{grid-template-columns:28px 1fr 34px}
+.rowin input{border:1.5px solid var(--line2);border-radius:var(--r);padding:8px 10px;font-size:15px;width:100%;background:#fff;min-width:0}
+.rowin .n{font-weight:800;color:var(--mute);text-align:center}
+.x{border:1px solid var(--line2);background:var(--paper);color:var(--ink2);border-radius:var(--r);height:34px;cursor:pointer;font-weight:800}
+@media (max-width:560px){.rowin.p3{grid-template-columns:1fr 1fr 34px}.rowin.p3 input:nth-child(3){grid-column:1/3}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+
+/* 결과: 붙여 넣을 문안은 공문 용지처럼 */
+.out{background:#fff;border:1px solid var(--line2);border-left:3px solid var(--ink);border-radius:0 var(--r) var(--r) 0;padding:12px 14px;white-space:pre-wrap;font-size:15px;line-height:1.75;margin:6px 0}
+.outhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.outhead b{font-size:15px}
+.verdict{display:flex;gap:12px;align-items:flex-start;border-radius:var(--r);padding:14px 16px;margin:10px 0;border:1.5px solid}
+.verdict .big{font-family:var(--serif);font-weight:700;font-size:18px;margin-bottom:2px}
+.verdict.ok{background:var(--greenBg);border-color:#A9CDB8}
+.verdict.warn{background:var(--amberBg);border-color:#DCC59D}
+.verdict.info{background:var(--navyBg);border-color:#B5C4DB}
+table.kv{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
+table.kv th,table.kv td{border:1px solid var(--line2);padding:7px 9px;text-align:left;vertical-align:top}
+table.kv th{background:#F1F4F6;width:34%;font-weight:700}
+.tbl{width:100%;overflow-x:auto}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+.tbl th,.tbl td{border:1px solid var(--line2);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:#F1F4F6;white-space:nowrap}
+.tbl input{width:100%;min-width:110px;border:1px solid var(--line);border-radius:3px;padding:4px 6px;font-size:14px}
+
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.filters button{border:1.5px solid var(--line2);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink2)}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* 달력 */
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:12px 0;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--paper)}
+@media (max-width:480px){.months{grid-template-columns:repeat(4,1fr)}}
+.months button{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);padding:10px 0;font-weight:800;cursor:pointer;position:relative;color:var(--ink2)}
+.months button:hover{background:#F4F7F9}
+.months button.on{background:var(--ink);color:#fff}
+.months button .dot{position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--seal)}
+.months button.now:not(.on){color:var(--seal)}
+.task{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line2);border-radius:var(--r);padding:12px 16px;margin:-1px 0 0}
+.task:hover{background:#F4F7F9}
+.task .when{flex:none;min-width:72px;font-weight:800;color:var(--seal);font-size:14px}
+.task .t{flex:1}
+.task .t b{display:block}
+.task .t span{font-size:14px;color:var(--ink2)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk input{width:19px;height:19px;margin-top:3px;flex:none;accent-color:var(--ink)}
+.chk.done span{color:var(--mute);text-decoration:line-through}
+.progress{height:6px;background:#DDE3E8;border-radius:3px;overflow:hidden;margin:6px 0}
+.progress i{display:block;height:100%;background:var(--green);transition:width .3s}
+
+.gjonly{display:none}
+body.gj .gjonly{display:block}
+body.gj span.gjonly{display:inline}
+body.gj .nogj{display:none}
+.pcnote{display:none}
+@media (max-width:640px){.pcnote{display:block}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--r);font-size:14px;font-weight:700;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.kbd{display:inline-block;border:1px solid var(--line2);border-bottom-width:2px;border-radius:3px;padding:0 5px;font-size:13px;background:#fff}
+.tree{font-family:ui-monospace,Consolas,"D2Coding",monospace;font-size:13.5px;background:#fff;border:1px solid var(--line2);border-radius:var(--r);padding:12px 14px;white-space:pre;overflow-x:auto;line-height:1.6}
+.empty{text-align:center;color:var(--mute);padding:26px 10px}
+
+/* ===== 첫 화면: 등록번호 표시 칸 ===== */
+.front{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:end;padding:6px 0 22px;border-bottom:2px solid var(--ink);margin-bottom:22px}
+.front h1{font-size:34px;line-height:1.32;letter-spacing:-1px;margin:0 0 10px}
+.front .lead{margin:0}
+.regno{color:var(--seal);text-align:center}
+.regno table{border-collapse:collapse;border:2.5px solid var(--seal);font-family:var(--serif);background:rgba(255,255,255,.55)}
+.regno td{border:1.5px solid var(--seal);padding:7px 12px;font-weight:700;white-space:nowrap}
+.regno td.k{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:4px;padding:8px 6px;font-size:15px}
+.regno .n1{font-size:17px;letter-spacing:-.2px}
+.regno .n2{font-size:15px;font-weight:600}
+.regno figcaption{font-size:12px;color:var(--mute);margin-top:6px;font-family:var(--sans)}
+.regno figure,.regno{margin:0}
+.regno table{transform:rotate(-2deg);animation:stamp .55s cubic-bezier(.2,.9,.3,1.2) .25s both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-2deg) scale(1.35)}60%{opacity:1}100%{opacity:1;transform:rotate(-2deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.regno table{animation:none}}
+@media (max-width:600px){.front{grid-template-columns:1fr;gap:16px}.front h1{font-size:28px}.regno{justify-self:start}}
+.flow{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.flow li{counter-increment:s;padding:12px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2);line-height:1.5}
+.flow li::before{content:counter(s);display:block;font-family:var(--serif);font-weight:700;font-size:22px;color:var(--ink);line-height:1.1;margin-bottom:4px}
+.flow li b{display:block;color:var(--ink);font-size:15px}
+.flow li.mgr::before{color:var(--seal)}
+@media (max-width:560px){.flow{grid-template-columns:1fr 1fr}}
+
+/* 하단 */
+footer{border-top:2px solid var(--ink);padding:26px 0 38px;font-size:13.5px;color:var(--ink2);line-height:1.6;background:var(--paper)}
+footer a{color:var(--navy2);font-weight:700}
+.fbox{padding:0}
+.ftitle{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ink);margin-bottom:8px}
+.fdl{margin:0;border-top:1px solid var(--line2)}
+.fdl>div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.fdl dt{font-weight:800;color:var(--ink);font-size:13px;padding-top:1px}
+.fdl dd{margin:0}
+@media (max-width:480px){.fdl>div{grid-template-columns:1fr;gap:2px}}
+.fcredit{margin-top:16px;color:var(--mute);font-size:13px}
+
+
+/* ===== 도식 1: 기록물의 일생 ===== */
+.life{display:grid;grid-template-columns:1fr 1.25fr 1fr .9fr;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.life .col{padding:0 12px 12px;border-right:1px solid var(--line);min-width:0}
+.life .col:last-child{border-right:0}
+.life .yh{position:relative;margin:0 -12px 8px;padding:12px 12px 12px;border-bottom:2px solid var(--ink);background:#F4F6F8}
+.life .yh b{font-family:var(--serif);font-size:22px;font-weight:700;display:block;line-height:1.15}
+.life .yh span{font-size:12.5px;color:var(--mute);font-weight:600}
+.life .yh::after{content:"";position:absolute;left:12px;bottom:-7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--ink)}
+.life .col.last .yh::after{background:var(--ink)}
+.ev{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid var(--ink);padding:3px 0 3px 9px;margin:10px 0 0;cursor:pointer;font-size:13px;line-height:1.45;color:var(--ink2)}
+.ev b{display:block;color:var(--ink);font-size:14px;font-weight:800}
+.ev:hover b{text-decoration:underline}
+.ev.m{border-left-color:var(--seal)}
+.ev.m b{color:var(--seal)}
+.ev.k{border-left:3px dashed var(--navy2)}
+.ev.n{border-left:3px dotted var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:5px}
+.legend i.m{border-top-color:var(--seal)}
+.legend i.k{border-top:3px dashed var(--navy2)}
+.legend i.n{border-top:3px dotted var(--mute)}
+@media (max-width:600px){
+  .life{grid-template-columns:1fr}
+  .life .col{border-right:0;border-bottom:1px solid var(--line);padding-left:30px}
+  .life .col:last-child{border-bottom:0}
+  .life .yh{margin:0 -12px 6px -30px;padding-left:30px;display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line2)}
+  .life .yh::after{left:9px;top:17px;bottom:auto}
+  .life .col::before{content:"";position:absolute}
+}
+
+/* ===== 도식 2: 등록 결정 흐름 ===== */
+.dflow{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:14px 16px;margin:10px 0}
+.dflow .cap{font-family:var(--serif);font-weight:700;font-size:16px;margin-bottom:6px}
+.dq{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;padding:7px 0}
+.dq .qn{position:relative;border:1.5px solid var(--ink);background:#fff;padding:6px 10px;border-radius:var(--r);font-weight:800;font-size:13.5px;line-height:1.35}
+.dq .qn::after{content:"";position:absolute;left:22px;top:100%;height:16px;border-left:2px solid var(--ink)}
+.dq.skip .qn{border-style:dashed;color:var(--mute);border-color:var(--line2)}
+.dq.skip .qn::after{border-left-color:var(--line2)}
+.dq .ops{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dq .ops em{font-style:normal;font-size:13px;color:var(--mute)}
+.opt{border:1.5px dashed var(--line2);background:#fff;color:var(--mute);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.opt:hover{border-style:solid;color:var(--ink2)}
+.opt.on{border:1.5px solid var(--ink);background:var(--ink);color:#fff}
+.dflow .verdict{margin:8px 0 0}
+@media (max-width:560px){.dq{grid-template-columns:1fr;gap:6px}.dq .qn{justify-self:start}.dq .qn::after{display:none}}
+
+/* ===== 도식 3: 등록번호 표기 위치 ===== */
+.rmap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--paper);margin:8px 0}
+.rmap figure{margin:0;padding:10px 10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.rmap figure:nth-child(3n){border-right:0}
+.rmap figure:nth-child(n+4){border-bottom:0}
+.rmap svg{width:100%;max-width:170px;height:auto;display:block;margin:0 auto 4px}
+.rmap figcaption{font-size:13px;color:var(--ink2);line-height:1.45}
+.rmap figcaption b{display:block;color:var(--ink);font-size:14px}
+@media (max-width:560px){.rmap{grid-template-columns:1fr 1fr}.rmap figure:nth-child(3n){border-right:1px solid var(--line)}.rmap figure:nth-child(2n){border-right:0}.rmap figure:nth-child(n+4){border-bottom:1px solid var(--line)}.rmap figure:nth-child(n+5){border-bottom:0}}
+
+
+/* ===== 공통: 칸 배치 ===== */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:640px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.g2{grid-template-columns:1fr}}
+.shelf{margin:22px 0 4px}
+.shelf>h2{margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
+.shelf>h2 small{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--mute)}
+
+
+/* 작은 바인더 표지 */
+.tile.bt{padding:12px 12px 12px 24px;display:flex;flex-direction:column;min-height:118px}
+.tile.bt::before{width:10px}
+.tile.bt b{font-size:15.5px;line-height:1.35}
+.tile.bt span{font-size:13px}
+.tile.bt .rf{margin-top:auto;padding-top:8px;font-size:11.5px;color:var(--mute);font-weight:600}
+
+/* ===== 판별기 보드 ===== */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+@media (max-width:640px){.cats{grid-template-columns:repeat(2,1fr)}}
+.cat{border:1.5px solid var(--line2);background:var(--paper);border-radius:var(--r);padding:9px 12px;text-align:left;cursor:pointer;color:var(--ink)}
+.cat b{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.cat b em{font-style:normal;font-family:var(--serif);font-size:18px}
+.cat .mini{display:flex;gap:8px;font-size:12px;color:var(--mute);margin-top:2px}
+.cat .mini i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:0}
+.cat.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.cat.on .mini{color:#C9D3DE}
+.vok{background:var(--green)}.vno{background:var(--seal)}.vmay{background:var(--amber)}
+.vtabs{display:none;gap:0;margin:6px 0 8px;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.vtabs button{flex:1;border:0;border-right:1px solid var(--line2);background:var(--paper);padding:9px 4px;font-weight:800;font-size:13.5px;cursor:pointer;color:var(--ink2)}
+.vtabs button:last-child{border-right:0}
+.vtabs button.on{background:var(--ink);color:#fff}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
+.bcol{background:#F3F5F7;border:1px solid var(--line2);border-top:4px solid var(--ink);border-radius:var(--r);padding:10px 8px 4px}
+.bcol.ok{border-top-color:var(--green)}.bcol.no{border-top-color:var(--seal)}.bcol.may{border-top-color:var(--amber)}
+.bcol h3{margin:0 4px 8px;font-size:15px;display:flex;justify-content:space-between}
+.bcol h3 em{font-style:normal;color:var(--mute);font-weight:700}
+.bcol.ok h3{color:var(--green)}.bcol.no h3{color:var(--seal)}.bcol.may h3{color:var(--amber)}
+.bcol .none{font-size:13px;color:var(--mute);padding:4px 4px 10px}
+.jc{background:#fff;border:1px solid var(--line2);border-radius:var(--r);margin:0 0 8px}
+.jc .jq{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;cursor:pointer;color:var(--ink);font-weight:700;font-size:14px;line-height:1.45}
+.jc .jq small{display:block;font-size:11.5px;font-weight:800;margin-bottom:2px}
+.bcol.ok .jq small{color:var(--green)}.bcol.no .jq small{color:var(--seal)}.bcol.may .jq small{color:var(--amber)}
+.jc .ja{display:none;padding:0 10px 10px;font-size:14px;color:var(--ink2);border-top:1px dashed var(--line2)}
+.jc .ja p{margin:8px 0}
+.jc.open{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.jc.open .ja{display:block}
+@media (max-width:640px){.vtabs{display:flex}.board{grid-template-columns:1fr}.board .bcol{display:none}.board .bcol.act{display:block}}
+
+/* ===== 절차 타일 ===== */
+.ptile{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:12px;cursor:pointer;color:var(--ink);min-height:128px}
+.ptile:hover{background:#F6F8FA}
+.ptile .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.ptile b{font-size:15.5px;line-height:1.35}
+.ptile .rf{margin-top:auto;font-size:11.5px;color:var(--mute);font-weight:600}
+.due{display:inline-block;border:1.5px solid var(--seal);color:var(--seal);font-size:11.5px;font-weight:800;padding:0 6px;border-radius:3px;align-self:flex-start}
+.ring{flex:none}
+
+/* ===== 점검표 묶음 ===== */
+.cgroups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.cgroups{grid-template-columns:1fr}}
+.cgroup{border:1px solid var(--line2);border-radius:var(--r);padding:8px 12px 4px;background:#FAFBFC}
+.cgroup h4{margin:2px 0 2px;font-size:14px;display:flex;justify-content:space-between}
+.cgroup h4 em{font-style:normal;color:var(--mute);font-weight:700;font-size:12.5px}
+.cgroup .chk:last-child{border-bottom:0}
+.gauges{display:grid;gap:12px;margin:4px 0 6px}
+.gauge .gl{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800}
+.gauge .gl span{color:var(--green)}
+.gauge .bar{position:relative;height:14px;background:#E3E8EC;border-radius:3px;margin:4px 0 2px}
+.gauge .ok{position:absolute;top:0;bottom:0;background:#9CCBB0;border-left:2px solid var(--green);border-right:2px solid var(--green)}
+.gauge .sc{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+
+/* ===== 서식 갤러리 ===== */
+.ftile{display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:0;cursor:pointer;color:var(--ink);overflow:hidden}
+.ftile:hover .th{background:#E8EDF1}
+.ftile .th{background:#F1F4F6;border-bottom:1px solid var(--line2);padding:10px 14px}
+.ftile .th svg{display:block;width:100%;height:auto}
+.ftile .fx{padding:9px 12px 11px}
+.ftile .fx small{display:block;font-size:11.5px;font-weight:800;color:var(--mute)}
+.ftile .fx b{font-size:14.5px;line-height:1.35;display:block}
+
+/* ===== 달력 타일 ===== */
+.mt{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:12px 14px;cursor:pointer;color:var(--ink)}
+.mt:hover{background:#F6F8FA}
+.mt .w{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--seal);line-height:1.2}
+.mt b{font-size:15px}
+.mt span{font-size:13.5px;color:var(--ink2)}
+.tr{display:flex;flex-direction:column;gap:4px;text-align:left;background:transparent;border:1.5px dashed var(--navy2);border-radius:var(--r);padding:12px 14px;cursor:pointer;color:var(--ink)}
+.tr:hover{background:var(--paper)}
+.tr .w{font-size:13px;font-weight:800;color:var(--navy2)}
+.tr b{font-size:15px}
+.tr span{font-size:13.5px;color:var(--ink2)}
+
+/* ===== 검색 결과 칸 ===== */
+.sbox{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:10px 12px}
+.sbox h3{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}
+.sbox h3 em{font-style:normal;color:var(--mute)}
+.sbox a{display:block;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;line-height:1.4}
+.sbox a small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.sbox a:hover{color:var(--navy2)}
+
+/* ===== 비판 반영: 절제 ===== */
+.tile{border:1px solid var(--line2);padding:16px}
+.tile::before{display:none}
+.tile.path{border:1.5px solid var(--ink);padding-left:32px}
+.tile.path::before{display:block}
+.tile:hover{background:#F6F8FA;border-color:var(--ink)}
+.tile.hero{border:0}
+.tile.hero:hover{background:#28344A}
+.ptile,.ftile,.sbox{border:1px solid var(--line2)}
+.ptile:hover,.ftile:hover{border-color:var(--ink)}
+.src{margin:18px 0 0;font-size:13px;color:var(--mute)}
+/* 머리띠 찾기 */
+.hsearch{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line2);background:var(--paper);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2)}
+.hsearch:hover{border-color:var(--ink);color:var(--ink)}
+@media (max-width:420px){.hsearch span{display:none}.hsearch{padding:6px 9px}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--line2);background:var(--paper);border-radius:999px;padding:5px 12px;font-size:13.5px;font-weight:700;cursor:pointer;color:var(--ink2);text-decoration:none}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+/* 하단 한 줄 */
+footer{border-top:1px solid var(--line2);padding:16px 0 26px;background:var(--paper)}
+.fline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13px;color:var(--mute)}
+.fmore{margin-top:8px}
+.fmore summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2);list-style:none;display:inline-flex;gap:4px;align-items:center}
+.fmore summary::-webkit-details-marker{display:none}
+.fmore summary::before{content:"+";font-weight:800;width:14px}
+.fmore[open] summary::before{content:"–"}
+.fmore .fdl{margin-top:8px}
+
+/* ===== 작성 도우미 단계 ===== */
+.step{background:var(--paper);border:1px solid var(--line2);border-radius:var(--r);padding:16px 18px;margin:14px 0}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.sn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px}
+.step h2{margin:0;font-size:19px}
+.step .dflow{border:0;padding:0;margin:6px 0 0;background:none}
+.step .field:first-of-type{margin-top:8px}
+.outmain{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:16px 18px}
+.outmain .outhead b{font-family:var(--serif);font-size:17px}
+.outmain .out{font-size:15.5px}
+.more{margin:14px 0;background:var(--paper);border:1px solid var(--line2);border-radius:var(--r);padding:0 18px}
+.more>summary{cursor:pointer;padding:14px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:"펼치기";font-size:13px;color:var(--mute);font-weight:700}
+.more[open]>summary::after{content:"접기"}
+.more>summary em{font-style:normal;font-size:13px;color:var(--seal);font-weight:700}
+.more>div{padding-bottom:16px}
+.hbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff;transform:translateY(110%);transition:transform .2s}
+.hbar.show{transform:none}
+.hbar .wrap{display:flex;gap:8px;align-items:center;height:58px}
+.hbar .pg{flex:1;font-size:13px;color:#C9D3DE;white-space:nowrap}
+.hbar .pg b{color:#fff;font-size:15px}
+.hbar button{border:1.5px solid #fff;background:transparent;color:#fff;border-radius:var(--r);padding:7px 11px;font-weight:800;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.hbar button.pri{background:#fff;color:var(--ink)}
+@media (max-width:420px){.hbar .pg span{display:none}.hbar button{padding:7px 8px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.hbar{transition:none}}
+.toast{bottom:76px}
+.logo .lt,.gjchip,.hsearch{white-space:nowrap}
+@media (max-width:440px){header.top .wrap{gap:6px}.logo small{display:none}.logo .lt{font-size:16.5px}.logo svg{width:26px;height:28px}.gjchip{padding:4px 9px 4px 6px;font-size:12px;gap:5px}.gjchip .sw{width:26px;height:16px}.gjchip .sw::after{width:12px;height:12px}.gjchip.on .sw::after{left:12px}}
+
+/* ===== 판별기 답변 판 ===== */
+.jc{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line2);border-radius:var(--r);margin:0 0 8px;padding:9px 10px;cursor:pointer;color:var(--ink);font-weight:700;font-size:14px;line-height:1.45}
+.jc small{display:block;font-size:11.5px;font-weight:800;margin-bottom:2px}
+.bcol.ok .jc small{color:var(--green)}.bcol.no .jc small{color:var(--seal)}.bcol.may .jc small{color:var(--amber)}
+.jc:hover{border-color:var(--ink)}
+.jc.sel{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--ink)}
+.drawer{position:fixed;inset:0;z-index:60;display:none}
+.drawer.open{display:block}
+.dback{position:absolute;inset:0;background:rgba(29,38,51,.38)}
+.dpanel{position:absolute;top:0;right:0;bottom:0;width:min(460px,92vw);background:var(--paper);border-left:2px solid var(--ink);padding:18px 22px 28px;overflow:auto;animation:dIn .18s ease-out}
+.dpanel h2{margin:8px 0 10px;font-size:21px;line-height:1.45}
+.dclose{float:right;border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:5px 12px;font-weight:800;cursor:pointer}
+.dclose:hover{background:var(--ink);color:#fff}
+.dnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+@keyframes dIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes dUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){.dpanel{top:auto;left:0;width:auto;max-height:80vh;border-left:0;border-top:2px solid var(--ink);border-radius:14px 14px 0 0;animation:dUp .18s ease-out}}
+@media (prefers-reduced-motion:reduce){.dpanel{animation:none}}
+
+/* ===== 절차 ===== */
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:640px){.g4{grid-template-columns:repeat(2,1fr)}}
+.dtile{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:14px 16px;cursor:pointer;color:var(--ink)}
+.dtile:hover{background:#F6F8FA}
+.dtile .dd{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1;color:var(--seal)}
+.dtile .dt{font-size:13px;color:var(--mute);font-weight:700}
+.dtile b{font-size:17px;margin-top:6px}
+.nx{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.nx em{font-style:normal;font-weight:800;color:var(--ink)}
+.mbar{height:5px;background:#E3E8EC;border-radius:3px;overflow:hidden;margin-top:auto}
+.mbar i{display:block;height:100%;background:var(--ink)}
+.mbar.done i{background:var(--green)}
+.stile{display:flex;flex-direction:column;gap:5px;text-align:left;background:var(--paper);border:1px solid var(--line2);border-radius:var(--r);padding:12px;cursor:pointer;color:var(--ink);min-height:124px}
+.stile:hover{border-color:var(--ink)}
+.stile small{font-size:11.5px;font-weight:800;color:var(--mute)}
+.stile b{font-size:15px;line-height:1.35}
+.stile .nx{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ===== 책임자 1년 띠 ===== */
+.ystrip{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:16px 18px;margin:6px 0 14px}
+.ym{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:10px 0 6px}
+.ym div{position:relative;height:30px;background:#E3E8EC;border-radius:2px;font-size:11px;font-weight:800;color:var(--mute);display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.ym div.past{background:#C9D1D8;color:#fff}
+.ym div.now{background:var(--ink);color:#fff}
+.ym div.due::after{content:"";position:absolute;top:-6px;right:2px;width:10px;height:10px;border-radius:50%;background:var(--seal);border:2px solid var(--paper)}
+.ynext{font-size:15px;line-height:1.5}
+.ynext b{color:var(--seal);font-family:var(--serif);font-size:20px}
+@media (max-width:480px){.ym .mw{display:none}}
+.ytot{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink2);margin-top:8px}
+.ytot .mbar{flex:1;margin:0}
+.tlink{display:inline-block;margin-top:10px;font-weight:700}
+
+/* ===== 연간 일정표 ===== */
+.gantt{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:10px 14px 14px}
+.gm,.gb{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+.gm span{font-size:11.5px;font-weight:800;color:var(--mute);text-align:center;padding:4px 0}
+.gm span.cur{color:var(--seal)}
+.grow{padding:10px 0 4px;border-top:1px solid var(--line)}
+.grow .gl{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.grow .gl b{cursor:pointer}
+.grow .gl b:hover{text-decoration:underline}
+.grow .gl span{font-size:12.5px;color:var(--mute)}
+.gb{margin-top:5px}
+.gb i{height:12px;background:#EEF1F4;border-radius:2px}
+.gb i.cur{background:#F8E6E3}
+.gb a{grid-row:1;height:12px;border-radius:2px;background:var(--ink)}
+.gb a.m{background:var(--seal)}
+
+/* ===== 안내 페이지 ===== */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tsec{scroll-margin-top:80px}
+.tsec.card h3:first-child{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:10px}
+.tsec.plain{margin:18px 0}
+.tsec.plain h3{font-family:var(--serif);font-size:19px;font-weight:700}
+.minif{display:grid;gap:8px;margin:6px 0}
+.minif div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px}
+.minif b{min-width:112px;font-size:14px}
+.minif span{border:1px solid var(--line2);background:#fff;border-radius:var(--r);padding:3px 9px}
+.minif span.end{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:700}
+.minif i{font-style:normal;color:var(--mute);font-weight:800}
+
+/* ===== 교직원: 자주 찾는 + 알약 선반 ===== */
+.fav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.fav{grid-template-columns:1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line2);background:var(--paper);border-radius:var(--r);padding:8px 12px;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.pill:hover{border-color:var(--ink)}
+
+/* ===== 서식 A4 ===== */
+.a4{position:relative;width:100%;aspect-ratio:210/297;background:#fff;border:1px solid var(--line2);box-shadow:0 1px 0 var(--line2),0 8px 0 -4px #DDE3E8;overflow:hidden;margin:10px 0}
+.a4.land{aspect-ratio:297/210}
+.a4in{position:absolute;top:0;left:0;transform-origin:0 0;padding:48px 44px}
+.a4in h2{text-align:center;font-family:var(--sans);font-size:22px;margin:0 0 14px}
+.a4in table{width:100%;border-collapse:collapse;font-size:13px}
+.a4in th,.a4in td{border:1px solid #333;padding:7px 6px;text-align:center}
+.a4in th{background:#F1F4F6}
+.a4in .card{border:0;padding:0;margin:0}
+
+/* ===== 색인목록 ===== */
+.ixempty{background:var(--paper);border:1.5px dashed var(--line2);border-radius:var(--r);padding:28px 20px;text-align:center}
+.ixempty h2{margin:0 0 6px}
+.ixbox{background:var(--paper);border:1px solid var(--line2);border-radius:var(--r);padding:14px 16px}
+.ixbox h3{margin:0 0 4px;font-size:15px}
+.ixbox p{font-size:13.5px;color:var(--ink2);margin:0 0 10px}
+
+/* ===== 네모 줄이기: 상자는 입력칸·복사할 결과·주요 행동 하나에만 ===== */
+/* 일반 면: 상자 대신 위 가는 선 */
+.card{background:none;border:0;border-radius:0;padding:16px 0 0;border-top:1px solid var(--line2);margin:20px 0}
+/* 일반 타일: 아이콘과 글자만 */
+.tile:not(.hero):not(.path){background:none;border:0;border-radius:0;padding:6px 0}
+.tile:not(.hero):not(.path) .ic{width:auto;height:auto;margin-bottom:4px;justify-content:start}
+.tile:not(.hero):not(.path):hover{background:none}
+.tile:not(.hero):not(.path):hover b{text-decoration:underline}
+.fav .tile:not(.hero):not(.path){border-top:1px solid var(--line2);padding-top:12px}
+/* 교직원 색인: 글자 링크 */
+.pills{gap:6px 22px}
+.pill{border:0;background:none;padding:2px 0;color:var(--navy2);font-size:15px}
+.pill:hover{text-decoration:underline}
+/* 판별기 */
+.filters button{border:0;background:none;border-radius:0;padding:4px 1px;margin-right:12px;border-bottom:2px solid transparent;font-size:14px}
+.filters button.on{background:none;color:var(--ink);border-bottom-color:var(--ink)}
+.board{gap:0}
+.bcol{background:none;border:0;border-radius:0;border-top:4px solid var(--ink);padding:10px 14px 4px}
+.bcol+.bcol{border-left:1px solid var(--line2)}
+.jc{background:none;border:0;border-radius:0;border-left:3px solid transparent;padding:6px 0 6px 10px;margin:0 0 12px}
+.jc:hover{border-color:transparent;text-decoration:underline}
+.jc.sel{border-left-color:var(--ink);box-shadow:none;text-decoration:none}
+.vtabs{border:0;border-radius:0;border-bottom:1px solid var(--line2)}
+.vtabs button{border:0;background:none;border-bottom:3px solid transparent}
+.vtabs button.on{background:none;color:var(--ink);border-bottom-color:var(--ink)}
+@media (max-width:640px){.bcol+.bcol{border-left:0}}
+/* 작성 도우미: 번호 세로선으로 단계 연결 */
+.step{background:none;border:0;border-radius:0;padding:0 0 0 44px;margin:26px 0;position:relative}
+.step .sh{margin-left:-44px}
+.step::before{content:"";position:absolute;left:13px;top:34px;bottom:-24px;width:2px;background:var(--line2)}
+.step.last::before{display:none}
+.dq .qn{border:0;background:none;padding:2px 0}
+.dq .qn::after{display:none}
+.dq.skip .qn{border:0}
+.verdict{border:0;border-left:5px solid;border-radius:0;background:none;padding:4px 0 4px 14px}
+.verdict.ok{border-color:var(--green);background:none}
+.verdict.warn{border-color:var(--amber);background:none}
+.verdict.info{border-color:var(--navy2);background:none}
+.outmain{background:none;border:0;border-radius:0;padding:0}
+.more{background:none;border:0;border-radius:0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:0}
+/* 안내 페이지 */
+.tsec.card{border-top:1px solid var(--line2);padding-top:18px}
+.rmap{border:0;border-radius:0;background:none;gap:18px 10px}
+.rmap figure,.rmap figure:nth-child(n){border:0;padding:0}
+.minif span{border:0;background:none;padding:0}
+.minif span.end{background:none;color:var(--ink);font-weight:800;border-bottom:2px solid var(--ink);border-radius:0;padding:0 0 1px}
+/* 절차 */
+.cgroups{gap:6px 28px}
+.cgroup{border:0;background:none;padding:0;border-radius:0}
+.dtile{border:0;background:none;border-radius:0;padding:4px 0 14px;border-bottom:1px solid var(--line2)}
+.dtile:hover{background:none}
+.dtile:hover b{text-decoration:underline}
+.stile{border:0;background:none;border-radius:0;padding:4px 0;min-height:0}
+.stile:hover b{text-decoration:underline}
+/* 서식: 종이 그림만 */
+.ftile{border:0;background:none;border-radius:0}
+.ftile .th{background:none;border:0;padding:0}
+.ftile:hover .th{background:none}
+.ftile:hover .th svg{outline:2px solid var(--ink)}
+.ftile .fx{padding:8px 2px 4px}
+/* 연간 일정표 */
+.gantt{background:none;border:0;border-radius:0;padding:0}
+.trs{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+@media (max-width:560px){.trs{grid-template-columns:1fr}}
+.tr{display:grid;grid-template-columns:118px 1fr;gap:2px 12px;border:0;border-radius:0;border-top:1px solid var(--line2);padding:12px 0;background:none}
+.tr:hover{background:none}
+.tr:hover b{text-decoration:underline}
+.tr .w{grid-row:1/3}
+.tr b,.tr span:not(.w){grid-column:2}
+/* 첫 화면 일생 */
+.life{border:0;border-radius:0;background:none}
+.life .yh{background:none}
+/* 검색 */
+.sbox{border:0;border-radius:0;background:none;padding:8px 0 0;border-top:2px solid var(--ink)}
+/* 색인목록 */
+.ixbox{border:0;background:none;padding:0;border-radius:0}
+.ixcols>div+div{border-left:1px solid var(--line2);padding-left:20px}
+@media (max-width:420px){.ixcols>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line2);padding-top:14px}}
+.ixempty{border:0;border-top:1px solid var(--line2);border-radius:0;background:none}
+
+
+/* ===== 그림 기호 (교직원 시범) ===== */
+.ico{display:inline-grid;place-items:center;flex:none}
+.ico svg{display:block}
+.favp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:520px){.favp{grid-template-columns:1fr}}
+.fp{display:flex;gap:14px;align-items:center;background:var(--paper);border:0;border-radius:12px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink)}
+.fp:hover{box-shadow:0 0 0 2px var(--ink)}
+.fp .ico{width:54px;height:54px;border-radius:14px;background:var(--navyBg);color:var(--navy)}
+.fp.seal .ico{background:var(--sealBg);color:var(--seal)}
+.fp b{display:block;font-size:16.5px;line-height:1.3}
+.fp .s{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 10px}
+@media (max-width:520px){.igrid{grid-template-columns:repeat(3,1fr);gap:14px 6px}.it{font-size:12.5px}.it .ico{width:56px;height:56px;border-radius:16px}}
+.it{display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;cursor:pointer;padding:2px;text-align:center;font-weight:700;font-size:13.5px;color:var(--ink);line-height:1.35}
+.it .ico{width:64px;height:64px;border-radius:18px;transition:transform .15s}
+.it:hover .ico{transform:translateY(-2px)}
+.it:hover{text-decoration:underline}
+.it.g1 .ico{background:#DFE7F2;color:var(--navy)}
+.it.g2 .ico{background:#F3E7D0;color:#7A4E0E}
+.it.g3 .ico{background:#DEE3E8;color:var(--ink2)}
+.glegend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:-2px 0 12px}
+.glegend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+@media (prefers-reduced-motion:reduce){.it .ico{transition:none}}
+
+
+/* ===== 그림 기호 전체 적용 ===== */
+.fp.ink .ico{background:#DEE3E8;color:var(--ink)}
+.fp.amb .ico{background:#F3E7D0;color:#7A4E0E}
+.filters button svg{vertical-align:-3px;margin-right:4px}
+.bcol h3{align-items:center;gap:8px;justify-content:flex-start}
+.bcol h3 em{margin-left:auto}
+.bcol h3 .stamp{display:inline-grid;place-items:center}
+.bcol.ok{background:rgba(44,110,76,.05)}
+.bcol.no{background:rgba(192,57,43,.045)}
+.bcol.may{background:rgba(138,90,18,.05)}
+.jc small svg{vertical-align:-2px;margin-right:4px}
+.tband{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;background:var(--paper);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.tband .ico{width:68px;height:68px;border-radius:18px;grid-row:1/3}
+.tband h1{margin:0}
+.tband .lead{margin:0}
+.tband.g1 .ico{background:#DFE7F2;color:var(--navy)}
+.tband.g2 .ico{background:#F3E7D0;color:#7A4E0E}
+.tband.g3 .ico{background:#DEE3E8;color:var(--ink2)}
+.keys{grid-column:1/3;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.key b{display:block;font-family:var(--serif);font-size:22px;line-height:1.15;color:var(--ink)}
+.key span{font-size:12.5px;color:var(--mute);font-weight:700}
+@media (max-width:480px){.tband{grid-template-columns:1fr}.tband .ico{grid-row:auto;width:56px;height:56px}.keys{grid-column:1}}
+.phead{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.phead h1{margin:0}
+.phead .ico{width:56px;height:56px;border-radius:16px;background:#DEE3E8;color:var(--ink)}
+.phead.due .ico{background:var(--sealBg);color:var(--seal)}
+.stile .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.stile .ico{width:44px;height:44px;border-radius:12px;background:#DEE3E8;color:var(--ink)}
+.dtile .row1{display:flex;justify-content:space-between;align-items:flex-start}
+.dtile .ico{width:48px;height:48px;border-radius:14px;background:var(--sealBg);color:var(--seal)}
+.tr .w{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tr .w .ico{width:40px;height:40px;border-radius:12px;background:#DFE7F2;color:var(--navy2)}
+.sbox h3{justify-content:flex-start;gap:8px;align-items:center}
+.sbox h3 em{margin-left:auto}
+.sbox h3 .ico{width:30px;height:30px;border-radius:9px;background:#DFE7F2;color:var(--navy)}
+.ixempty svg.ill{display:block;margin:0 auto 10px}
+
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  #printArea h2{font-size:18px;text-align:center;margin:0 0 8px;font-family:var(--sans)}
+  #printArea table{width:100%;border-collapse:collapse;font-size:11.5px;page-break-inside:auto}
+  #printArea th,#printArea td{border:1px solid #000;padding:5px 6px;text-align:center}
+  #printArea .meta{display:flex;justify-content:space-between;font-size:12px;margin:6px 0}
+  #printArea .pg{page-break-after:always}
+  #printArea .pg:last-child{page-break-after:auto}
+  #printArea .sign{border:3px solid #000;width:15cm;height:30cm;max-height:24cm;display:flex;align-items:center;justify-content:center;font-size:60px;font-weight:900;letter-spacing:20px;margin:20px auto}
+  #printArea .sub{border:2px solid #000;width:9cm;margin:10px auto;font-size:13px}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="logo" id="logo" aria-label="처음 화면으로">
+      <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><rect x="1" y="1" width="28" height="30" rx="2" fill="#fff" stroke="#1D2633" stroke-width="2"/><rect x="1" y="1" width="7" height="30" fill="#1D2633"/><rect x="12" y="9" width="13" height="2.2" fill="#1D2633"/><rect x="12" y="14" width="13" height="2.2" fill="#6A7886"/><rect x="12" y="19" width="9" height="2.2" fill="#6A7886"/><circle cx="22" cy="25" r="3.2" fill="none" stroke="#C0392B" stroke-width="1.6"/></svg>
+      <span><span class="lt">학교기록물 한눈에</span><small>등록부터 이관까지</small></span>
+    </button>
+    <div class="spacer"></div>
+    <button class="hsearch" id="hsearch" aria-label="찾기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>찾기</span></button>
+    <button class="gjchip" id="gjchip" title="광주광역시동부교육지원청 시청각기록물 안내 기준 표시 켜고 끄기"><span class="sw"></span>광주 기준</button>
+  </div>
+</header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">
+  <div class="fline"><span>「2025년 학교기록물 관리 지침」을 풀어 쓴 비공식 참고 사이트</span><span>만든이 2026 최창훈 · <a href="https://edu-hub-alpha-ten.vercel.app/" target="_blank" rel="noopener">학교 연장통의 도구</a></span></div>
+  <details class="fmore"><summary>근거 자료, 이용 조건, 저장 방식</summary>
+    <dl class="fdl">
+      <div><dt>근거 자료</dt><dd>「2025년 학교기록물 관리 지침」(행정안전부 국가기록원)<br>광주광역시동부교육지원청 시청각기록물 안내 자료</dd></div>
+      <div><dt>성격</dt><dd>최종 판단은 원문 지침과 관할 교육(지원)청 기록관 안내를 따르세요.</dd></div>
+      <div><dt>이용 조건</dt><dd>지침은 「저작권법」 제24조의2(공공저작물의 자유이용)에 따라 출처를 밝혀 이용했습니다.</dd></div>
+      <div><dt><span class="tag gj" style="margin:0">광주</span></dt><dd>광주광역시동부교육지원청 안내에 따른 운영 기준입니다. 다른 지역은 오른쪽 위 「광주 기준」을 끄고 보세요.</dd></div>
+      <div><dt>글꼴</dt><dd>제목 글꼴 Noto Serif KR (SIL Open Font License 1.1, Google)</dd></div>
+      <div><dt>저장 방식</dt><dd>입력한 내용은 서버로 보내지 않고 이 기기의 브라우저에만 저장됩니다.</dd></div>
+    </dl>
+  </details>
+</div></footer>
+<div class="drawer" id="drawer"><div class="dback" data-dclose></div><aside class="dpanel" role="dialog" aria-modal="true" aria-label="답변" tabindex="-1"><button class="dclose" data-dclose>닫기</button><div id="dbody"></div></aside></div>
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+(function(){
+'use strict';
+/* ================= 저장소 ================= */
+const MEM={};
+const LS={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in MEM?JSON.parse(MEM[k]):d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){MEM[k]=JSON.stringify(v)}},
+  del(k){try{localStorage.removeItem(k)}catch(e){delete MEM[k]}}
+};
+const SMEM={};
+const SS={
+  get(k){try{return sessionStorage.getItem(k)}catch(e){return k in SMEM?SMEM[k]:null}},
+  set(k,v){try{sessionStorage.setItem(k,v)}catch(e){SMEM[k]=v}}
+};
+const K={gj:'rec.gj',index:'rec.index',draft:'rec.draft',chk:'rec.chk',view:'rec.view'};
+const HUB='https://edu-hub-alpha-ten.vercel.app/';
+const SITES={
+  doc:['공문·회의록 작성 가이드','https://official-document.vercel.app/'],
+  sec:['학교보안 한눈에','https://school-security-glance.vercel.app/'],
+  rec:['학적 한눈에','https://academic-records-rosy.vercel.app/'],
+  gov:['학교운영위원회 한눈에','https://school-governance-committe.vercel.app/'],
+  vio:['학교폭력 사안 처리 절차','https://school-violence-alpha.vercel.app/'],
+  hand:['업무 인수인계 노트','https://handover-pi.vercel.app/']
+};
+const LAW='https://www.law.go.kr/법령/공공기록물관리에관한법률';
+
+/* ================= 유틸 ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function hasBatchim(w){const c=String(w).trim().slice(-1);if(!c)return false;const code=c.charCodeAt(0);if(code<0xAC00||code>0xD7A3)return /[0-9]$/.test(c)?'136780'.includes(c):false;return (code-0xAC00)%28!==0}
+const eul=w=>w+(hasBatchim(w)?'을':'를');
+const WD=['일','월','화','수','목','금','토'];
+function fmtDate(d,t){if(!d)return '';const [y,m,dd]=d.split('-').map(Number);const w=WD[new Date(y,m-1,dd).getDay()];return `${y}. ${m}. ${dd}.(${w})`+(t?` ${t}`:'')}
+const ymd=d=>d?d.replace(/-/g,''):'';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function copyText(txt){
+  const done=()=>toast('복사했습니다');
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done,()=>fallback())}else fallback();
+  function fallback(){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('복사하지 못했습니다')}ta.remove()}
+}
+function download(name,content,type){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+const ref=r=>r?`<span class="tag ref">${esc(r)}</span>`:'';
+const siteLink=k=>{const s=SITES[k];return `<a href="${s[1]}" target="_blank" rel="noopener">「${s[0]}」</a>`};
+const IC={
+  cam:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  q:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>',
+  book:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>',
+  user:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>',
+  key:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13.5l2 2 4-4"/></svg>',
+  list:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>',
+  doc:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>',
+  flow:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v4a2 2 0 0 0 2 2H14"/></svg>'
+};
+
+/* ================= 데이터: 사안·유형별 안내 ================= */
+const TOPICS=[
+ {id:'register',grp:'기본',title:'기록물 등록의 기본',ref:'지침 4.2.1~4.2.2',
+  sum:'업무로 만들거나 받은 것은 형태와 관계없이 모두 K-에듀파인 업무관리시스템에 등록합니다.',
+  html:`<h3>무엇을 등록하나요?</h3><p>업무와 관련해 만들었거나 받은 문서, 도서, 대장, 카드, 도면, 사진·영상, 전자문서, 행정박물이 모두 등록 대상입니다. 특히 아래 세 가지는 법으로 <b>생산 의무</b>가 있어 반드시 등록합니다.</p>
+  <ul class="dots"><li>주요 사업을 추진하며 조사·연구·검토한 내용과 결과</li><li>학교운영위원회 등 주요 회의의 회의록</li><li>주요 업무와 관련된 시청각기록물(사진·영상)</li></ul>
+  <h3>언제 등록하나요?</h3><ul class="dots"><li><b>만든 기록물</b>: 결재·보고가 끝난 직후</li><li><b>받은 기록물</b>: 접수 담당자가 접수를 확인한 직후</li><li><b>사진·영상, 행정박물</b>: 보존할 것을 고르고 편집한 뒤 등록해도 됩니다.</li></ul>
+  <h3>종이로 만든·받은 기록물</h3><ol class="steps"><li>업무관리시스템의 <b>비전자문서 등록</b> 기능으로 직접 등록합니다.</li><li>기록물 실물에 문서등록번호를 적습니다. 예: <span class="kbd">○○초등학교-1234 (2026. 3. 4.)</span></li><li>원본은 반드시 편철해 보존합니다. 스캔한 파일은 원본이 아닙니다.</li></ol>
+  <h3>본문과 첨부물의 형태가 다를 때</h3><p>CD·인화사진처럼 본문과 규격·매체가 다른 첨부물은 <b>첨부물 분리등록</b>을 합니다. 첨부물 번호는 본문 번호 뒤에 일련번호를 붙입니다(예: ○○초등학교-1234-1). 분리등록한 첨부물은 본문을 출력해 함께 보관하고, 출력본에는 사본임을 표시합니다.</p>
+  <div class="note red"><b>붙임파일 암호 설정·특수 압축 금지</b><br>암호를 건 파일은 비밀번호를 잃으면 열 수 없고 보존 형식으로 바꿀 수도 없습니다. 개인정보가 있으면 암호 대신 <b>열람범위 제한</b>을 쓰세요. .egg, .alz 같은 상용 압축 형식도 쓰지 않습니다.</div>`,
+  faq:[['개인정보 보호 지침은 파일 암호화를 권하는데, 기록물 지침은 금지합니다. 어느 쪽을 따르나요?','대상이 다릅니다. 개인정보 암호화 대상은 부서가 업무용으로 갖고 있는 개인정보파일과 개별 PC 파일입니다. K-에듀파인으로 생산·유통하는 문서 파일은 암호화 대상이 아니므로 서로 충돌하지 않습니다.','FAQ 27·28'],['메일·팩스로 받은 외부 문서는요?','출력해서 비전자기록물로 접수 등록하고, 접수등록번호를 표기해 편철합니다. 가능하면 처음부터 「문서24」로 전자 수신하는 것을 권장합니다.','FAQ 7']]},
+ {id:'filing',grp:'기본',title:'분류와 편철',ref:'지침 4.2.3',
+  sum:'기록관리기준표의 단위과제 아래 단위과제카드를 만들어 그 카드에 편철합니다.',
+  html:`<ol class="steps"><li>기록물을 만들거나 받으면 기록관리기준표에 따라 <b>단위과제</b>별로 분류합니다.</li><li>단위과제 안에 <b>단위과제카드</b>를 하나 이상 만들어 해당 기록물을 편철합니다.</li><li>종이 문서는 위에서부터 <b>기록물철 표지 → 색인목록 → 문서</b> 순으로, 문서는 발생 순서나 논리적 순서로 편철합니다.</li><li>한 철은 <b>100매 이내</b>로 합니다. 넘으면 2권 이상으로 나누고 같은 제목·분류번호에 괄호로 권호수만 다르게 씁니다.</li><li>편철이 끝나면 일반문서·카드·대장 등 형태에 맞는 보존용 파일과 상자에 넣습니다.</li></ol>
+  <div class="note">편철은 보존기간·공개여부 같은 관리 기준이 붙는 단계입니다. 엉뚱한 카드에 편철하면 기준이 잘못 적용되니 주의하세요.</div>
+  <p>새 단위과제카드가 필요하면 학교기록물관리책임자에게 요청합니다. 책임자가 관할 교육(지원)청 담당자에게 요청해 반영합니다.<span class="muted"> (지침 4.2.7)</span></p>`},
+ {id:'hakjeok',grp:'사안별',title:'학적기록물',ref:'지침 5.1',
+  sum:'학교생활기록부, 정정대장, 졸업대장. 나이스로 작성·관리합니다.',
+  html:`<ul class="dots"><li><b>학교생활기록부</b>: 「학교생활기록 작성 및 관리지침」(교육부훈령)을 따릅니다. 나이스 도입 전 카드·출력물 형태는 매체별 방법으로 관리합니다.</li>
+  <li><b>학교생활기록부 정정대장</b>: 학기 중엔 전자문서로 관리하다가, 학년도 말 처리가 끝나면 출력해 증빙자료와 함께 편철합니다.</li>
+  <li><b>졸업대장</b>: 졸업 후 나이스에서 출력 → 업무관리시스템에 비전자기록물로 등록 → 문서등록번호를 적어 원본으로 관리합니다.</li></ul>
+  <h3>졸업대장 등록 예시</h3><table class="kv"><tr><th>등록일</th><td>졸업일 기준 (예: 2026. 2. 10.)</td></tr><tr><th>건명</th><td>학년도로 기입 (예: 2025학년도 제○회 졸업대장)</td></tr></table>
+  <p>졸업대장은 학교에서 2년 보관 후 이관이 원칙이지만, 계속 활용하려면 <b>비치기록물</b>로 지정할 수 있습니다.</p>
+  <div class="note">생활기록부를 정정했는데 이미 교육(지원)청 기록관리시스템에 등록된 경우, 정정된 생활기록부와 졸업대장 전자파일을 기록관에 내고 정정을 요청합니다. 졸업대장에도 정정 내용을 반영합니다.</div>
+  <p>학적 처리 절차 자체는 ${'{rec}'}에서 볼 수 있습니다.</p>`},
+ {id:'consent',grp:'사안별',title:'동의서·신청서·설문지',ref:'지침 5.7 · FAQ 12',
+  sum:'개인정보가 있어도 개인정보법이 아니라 기록물법 절차로 관리·폐기합니다.',
+  html:`<ol class="steps"><li>제출이 끝나면 담당 교직원이 업무관리시스템에 <b>비전자기록물로 등록</b>합니다.</li><li>사안별로 편철해 관리합니다.</li><li>보존기간이 지나면 기록물법 절차(기록관 심사·심의)를 거쳐 폐기합니다. 학교에서 임의로 파기하지 않습니다.</li></ol>
+  <div class="note"><b>앱으로 받은 동의서·설문은?</b><br>학교가 쓰는 상용 앱으로 제출받았다면, 종이로 받은 것과 똑같이 <b>출력해서 비전자기록물로 등록</b>합니다. (나이스로 받거나 처음부터 종이로 받은 경우는 제외)</div>`},
+ {id:'violence',grp:'사안별',title:'학교폭력기록물',ref:'지침 5.4',
+  sum:'신고·조사·자체해결·전담기구·분쟁조정 등 처리 과정의 모든 기록물.',
+  html:`<ul class="dots"><li>학교폭력 처리 과정에서 만들고 받은 모든 기록물(전자·종이)을 업무관리시스템에 등록합니다.</li><li>‘학교폭력전담기구구성·운영’ 등 관련 단위과제에 <b>일관되게</b> 편철해 같은 보존기간으로 관리합니다.</li><li>가해학생 졸업 등으로 사안이 끝나 참고할 필요가 없어지면 교육(지원)청 기록관으로 이관하고, 기록물법 절차로 평가·폐기합니다.</li><li>생활기록부의 가해학생 조치사항과 관련 대장은 학교폭력예방법·초중등교육법·사안처리 가이드북 절차를 따릅니다.</li></ul>
+  <p>사안 처리 절차는 ${'{vio}'}를 참고하세요.</p>`},
+ {id:'health',grp:'사안별',title:'학생보건기록물',ref:'지침 5.5',
+  sum:'학생건강기록부, 건강기록부정정대장, 보건일지.',
+  html:`<ul class="dots"><li><b>학생건강기록부</b>: 나이스 관리기준표에 따라 관리합니다. 졸업하면 진학하는 상급학교 나이스로 넘어가고, 진학하지 않거나 휴학·퇴학·사망한 경우에는 마지막 재적 학교가 관리합니다.</li><li><b>건강기록부정정대장</b>: 학년도 기준으로 나이스에서 작성하고 나이스 관리기준표에 따라 관리합니다.</li><li><b>보건일지</b>: 프로그램으로 작성했든 손으로 썼든 <b>출력해서 비전자기록물로 등록</b>합니다.</li></ul>`},
+ {id:'meal',grp:'사안별',title:'학교급식기록물',ref:'지침 5.6',
+  sum:'운영계획, 개시·변경 보고, 급식일지, 건강진단결과서, CP·CCP 일지.',
+  html:`<table class="kv"><tr><th>학교급식 운영계획</th><td>업무관리시스템에서 전자로 생산·관리</td></tr><tr><th>개시·변경 보고, 급식일지, 식단, 검수일지 (나이스 생산분)</th><td>나이스 관리기준표에 따라 관리</td></tr><tr><th>손으로 쓴 급식일지</th><td>학년도 단위로 비전자기록물 등록</td></tr><tr><th>식품취급·조리작업자 건강진단결과서</th><td>비전자문서로 등록, 학교급식법 시행규칙에 따라 보존</td></tr><tr><th>CP·CCP 일지</th><td>학년도 마감 때 출력해 비전자기록물 등록 (프로그램 작성분 포함)</td></tr></table>
+  <p class="muted">급식 개시 보고는 개시 10일 전까지, 학년도 말 급식현황은 2월 말일까지 교육(지원)청에 보고합니다.</p>`},
+ {id:'history',grp:'사안별',title:'학교연혁지',ref:'지침 5.3',
+  sum:'학교의 설립·운영·변천을 담은 기록물. ‘학교역사기록물관리’ 단위과제에 편철합니다.',
+  html:`<p>문서·간행물·대장 등 어떤 형태든 업무관리시스템에 등록하고 <b>‘학교역사기록물관리’ 단위과제</b>에 편철해 그 기준에 따라 관리합니다.</p>`},
+ {id:'minutes',grp:'유형별',title:'회의록',ref:'지침 6.1 · 부속서 D',
+  sum:'학교의 주요 위원회·심의회는 반드시 회의록을 남겨 등록합니다.',
+  html:`<p>예: 학교운영위원회, 인사자문위원회, 조기진급·졸업·진학 평가위원회, 교육과정위원회, 학업성적관리위원회, 학교급식소위원회, 장학생선정위원회, 학교도서관운영위원회 등</p>
+  <h3>회의록에 들어갈 것</h3><table class="kv"><tr><th>회의명</th><td>정식 명칭</td></tr><tr><th>개최 기관</th><td>학교명</td></tr><tr><th>일시·장소</th><td>개최 일시와 장소</td></tr><tr><th>참석자·배석자</th><td>성명과 직위</td></tr><tr><th>진행순서</th><td>개회부터 폐회까지</td></tr><tr><th>상정 안건</th><td>순서대로 안건명</td></tr><tr><th>발언요지</th><td>참석자별 발언 내용</td></tr><tr><th>결정사항·표결</th><td>결정 내용과 표결 결과</td></tr></table>
+  <ul class="dots"><li>위원회 업무 담당 교직원이 만들어 등록합니다. 위원 서명 기록도 함께 등록합니다.</li><li>위원회 운영 단위과제에 편철합니다.</li><li>공개가 원칙입니다. 공정한 업무에 현저한 지장이 우려되면 위원회 결정으로 발언자 성명 등을 빼고 공개할 수 있습니다.</li></ul>
+  <p>작성 연습은 ${'{doc}'}, 학운위 회의록 공개는 ${'{gov}'}에서 볼 수 있습니다. 서식은 <a href="#" data-go="form/D">부속서 D</a>.</p>`,
+  faq:[['서면회의로 했는데 회의록을 써야 하나요?','네. 회의록 의무가 있는 회의라면 방식과 관계없이 만들어야 합니다. 서면회의 일정, 위원명단, 안건, 서면의견, 의결서를 회의록에 담습니다.','FAQ 14'],['종이 회의록을 스캔해 올렸으면 종이는 버려도 되나요?','아니요. 스캔파일은 원본 효력이 없으므로 종이 원본을 보존기간까지 관리합니다.','FAQ 15'],['회의를 녹음했어요. 이것도 기록물인가요?','녹음 의무 회의가 아니더라도 회의 중 녹음기록이 생산되었다면 등록·관리해야 합니다.','FAQ 13'],['의결이 없는 교직원회의도 회의록 대상인가요?','시행령이 정한 “주요 직위자가 참석하는 회의”는 참석 여부에 따라, “주요 직위자를 구성원으로 하는 회의”는 구성원 여부에 따라 의무가 생깁니다. 해당 여부는 관할 기록관에 확인하세요.','해석례 8']]},
+ {id:'av',grp:'유형별',title:'시청각기록물 (사진·영상)',ref:'지침 6.2',
+  sum:'행사 사진·영상, 졸업앨범, 홍보영상 등. 학교 역사기록물입니다.',
+  html:`<p><b>사진·필름류</b>: 역대 학교장 사진, 학교 변천 사진, 시설공사 전후 사진, 입학식·졸업식·축제 등 행사 사진, 졸업앨범(책자·CD), 수업 장면 등<br><b>녹음·동영상류</b>: 방송자료·홍보영상, 주요 인물 구술기록, 주요 회의 녹음, 행사 영상</p>
+  <h3>등록 시점</h3><div class="minif"><div><b>사진</b><span>찍기</span><i>›</i><span>보존할 것 고르기</span><i>›</i><span class="end">등록</span></div><div><b>영상</b><span>찍기</span><i>›</i><span>편집해 매체에 저장</span><i>›</i><span class="end">바로 등록</span></div><div><b>받은 것·졸업앨범</b><span class="end">받는 즉시, 발간 즉시 등록</span></div></div><p class="muted">편집 장비가 없으면 영상은 원본 그대로 등록합니다.</p>
+  <div class="note">고르고 편집하느라 등록일이 늦어질 수 있으니 <b>내용 요약에 생산일자(촬영일)를 반드시</b> 적습니다.</div>
+  <h3>등록 방법</h3><p class="nogj">용량이 작으면 기안문의 붙임으로 파일을 등록하고, 크면 CD·DVD 등에 담아 <b>첨부물 분리등록</b>합니다. 인화사진·앨범·테이프도 분리등록할 수 있습니다. 전자적으로 만들지 않은 것은 비전자문서 등록을 합니다.</p>
+  <div class="gjonly"><div class="note gj"><span class="tag gj">광주</span> <b>전자기안문 작성 방법으로 일원화</b><br>행사가 끝나면 전자기안문으로 등록하고 ‘학교역사기록물관리(영구)’ 과제카드에 편철합니다. 붙임 사진은 <b>BMP·JPG·GIF·TIFF</b>만 쓰고, 첨부 용량 <b>15MB</b>를 넘는 사진과 동영상만 첨부물 분리등록합니다. 1년치 사진을 CD 한 장에 모아 한꺼번에 등록하지 않고 <b>행사별로</b> 등록합니다.</div></div>
+  <div class="btnrow"><button class="btn" data-go="helper">작성 도우미로 바로 만들기</button></div>
+  <h3>등록번호 어디에 적나요?</h3>${'{regmap}'}
+  <p>외장하드에 모아 둔 파일은 수정·삭제를 막기 위해 주기적으로 CD-R·DVD-R 같은 기록 불변 매체로 옮기고, 같은 카드의 시청각기록물과 함께 보존상자에 넣습니다.</p>`,
+  faq:[['홍보 동영상 DVD, 교직원 연수용 영상도 기록물인가요?','네. 업무로 만든 시청각기록물입니다. 관련 기안문에 첨부·분리등록하거나 비전자기록물로 등록합니다.','FAQ 16'],['현장 사진을 찍고 문서에는 “사진 있음”만 적었어요.','그 사진도 등록 대상입니다. 문서에 첨부하고, 첨부가 어려우면 분리등록하거나 비전자기록물로 등록합니다.','FAQ 17']]},
+ {id:'pub',grp:'유형별',title:'간행물',ref:'지침 6.3',
+  sum:'학교○○년사, 교지, 학교규정집 등. 발간등록번호를 받아 표지에 표기합니다.',
+  html:`<p>여러 부를 찍어 내는 책자·전자파일은 간행물로, 발간 관련 결재문서와 원고는 일반문서로 관리합니다.</p>
+  <h3>발간등록을 생략할 수 있는 유형</h3><p>홍보자료(일반·정책 홍보물, 소식지·안내지, 홍보 브로슈어, 학교안내도), 교육자료(장학자료, 학습교재, 교과서 등), 보도자료, 행사 결과물(문집·수기집, 출장·연수 결과 보고서, 수업연구대회 보고서 등), 단순히 철한 인쇄물</p>
+  <h3>발간등록 절차</h3><ol class="steps"><li>원고를 완성하고 <b>인쇄 의뢰 전에</b> 관할 영구기록물관리기관 누리집에서 발간등록번호를 신청합니다. (없는 지역은 국가기록원 누리집)</li><li>부여된 번호를 앞표지 오른쪽 위에 표기하도록 인쇄를 의뢰합니다.</li><li>발간 후 <b>15일 이내</b>에 교육(지원)청 기록관, 관할 영구기록물관리기관, 국가기록원에 각 <b>3부씩</b> 보냅니다. 전자 발간이면 전자파일을 보냅니다.</li></ol>
+  <p class="muted">책자와 CD를 같이 내면 같은 번호를, 여러 권짜리나 총서는 권마다 다른 번호를 씁니다.</p>`,
+  faq:[['개인정보가 있어 공개하기 어려운 간행물도 발간등록하나요?','네. 신청할 때 비공개(부분공개) 여부, 비공개 유형, 사유, 기간을 적습니다.','FAQ 18'],['전자파일로만 만든 간행물도요?','네. 번호를 받은 뒤 국가기록원 누리집 간행물 발간등록 메뉴에서 전자파일을 올립니다.','FAQ 19']]},
+ {id:'ledger',grp:'유형별',title:'대장류',ref:'지침 6.4 · FAQ 6',
+  sum:'권리·의무 증빙용 장부. 생산이 끝나는 해에 등록합니다.',
+  html:`<ol class="steps"><li>종이 대장이나 시스템에서 출력한 대장은 <b>손으로 결재</b>를 받습니다.</li><li>비전자문서로 등록하고 등록정보(문서번호, 등록일자, 처리과명, 공개여부)를 대장 <b>첫 장에 손으로</b> 적습니다.</li><li>단위과제카드명은 대장 제목과 같게 만들고, 대장 1권을 1건으로 등록합니다.</li></ol>
+  <table class="kv"><tr><th>여러 해 이어 쓰는 대장</th><td>생산이 끝나거나 분철하는 해에 등록 (예: 2019~2026년 사용 → 2026년에 등록)</td></tr><tr><th>1년 안에 끝나는 대장</th><td>그해 생산이 끝나는 시점에 등록</td></tr></table>
+  <div class="note">나이스 등 시스템에서 만드는 대장은 따로 정해진 경우가 아니면 <b>출력하지 않고</b> 시스템의 데이터세트 기준에 따라 관리합니다.</div>`,
+  faq:[['나이스에 입력했으면 종이 출석부는 버려도 되나요?','아니요. 수기 출석부도 공공기록물입니다. 전산 입력의 정확성을 증빙하기 위해 일정 기간 보존해야 하며, 해석례는 관련 지침상 5년 보존을 안내합니다.','해석례 5']]},
+ {id:'drawing',grp:'유형별',title:'도면류',ref:'지침 6.5',
+  sum:'학교 자체 발주 공사의 도면만 학교에서 등록합니다.',
+  html:`<ul class="dots"><li>교육(지원)청 등 외부 기관이 주관한 공사 도면은 학교에서 등록하지 않습니다.</li><li>업체에서 받은 도면은 CD 속 전자도면이든 책자·두루마리든 비전자문서 등록 또는 첨부물 분리등록을 합니다.</li><li>설계 변경 도면도 받는 즉시 등록합니다.</li><li>도면 보존봉투에 펴서 넣고, 봉투당 <b>30매 이내</b>. 책자 도면은 1권 1건.</li><li>등록번호는 매체 케이스, 보존봉투나 겉표지 좌측 상단, 튜브에 표기합니다.</li><li>책자는 서가에 눕혀, 두루마리는 중성지 튜브에 말아 보관합니다. 청사진은 빛과 알칼리 물질을 피합니다.</li></ul><h3>등록번호 어디에 적나요?</h3>${'{regmap}'}`},
+ {id:'artifact',grp:'유형별',title:'행정박물',ref:'지침 6.6 · 부속서 E',
+  sum:'관인, 교기·현판, 학교가 받은 상장·트로피 등 형상기록물.',
+  html:`<table class="kv"><tr><th>관인류</th><td>폐지관인, 압인, 철인</td></tr><tr><th>상징류</th><td>배지, 교복, 교모, 현판, 교기, 비석, 동상 / 선물, 신분증, 명패</td></tr><tr><th>상장·상패류</th><td>상장, 트로피, 메달, 깃발 (학교가 받은 것, 개인 제외)</td></tr><tr><th>기념류</th><td>행사 기념품, 유니폼</td></tr><tr><th>그 밖의 유형</th><td>악기·현미경·칠판·지구본 등 교수도구, 회화·조각 작품</td></tr></table>
+  <p>학교 자체 선별기준으로 고른 것만 관리합니다. 업무관리시스템에 등록 기능이 없으므로 <b>책임자가 행정박물 관리대장을 따로 만들어</b> 일괄 관리합니다.</p>
+  <ul class="dots"><li>손상 없는 재질의 라벨에 등록번호를 써서 붙입니다.</li><li>같은 유형은 일정한 위치에 표기합니다.</li><li>보존상자·고정틀·지지대 등 분리되는 부분에도 같은 번호를 씁니다.</li></ul>
+  <h3>등록번호 어디에 적나요?</h3>${'{regmap}'}<p>서식: <a href="#" data-go="form/E1">관리대장(E.1)</a> · <a href="#" data-go="form/E2">보유목록(E.2)</a></p>`,
+  faq:[['사용이 끝난 관인은 어떻게 하나요?','관보에 폐기공고를 하고, 인영을 확인할 수 있는 폐기공고문을 붙여 교육청 기록관으로 이관합니다.','FAQ 21'],['표지석이나 대형 현수막도 행정박물인가요?','가용 자원·비용·보존가치를 따져 선정합니다. 탁본이나 사진으로 내용과 모습을 남기면 실물 관리는 하지 않아도 됩니다.','FAQ 25'],['업무협약서·MOU는요?','증서 원본은 일반문서로 관리하고, 형태가 다르면 분리등록합니다. 함께 받은 형상물은 행정박물로 등록합니다.','FAQ 23'],['외국 손님에게 받은 선물은요?','미화 100달러·한화 10만원 이상이면 기관장에게 신고합니다. 영구보존이 필요한 선물은 영구기록물관리기관으로 이관합니다.','FAQ 24']]},
+ {id:'dataset',grp:'유형별',title:'행정정보 데이터세트 (나이스 등)',ref:'지침 6.7 · FAQ 26',
+  sum:'나이스 데이터도 기록물. 개인정보 보유기간이 지나도 학교에서 임의 삭제하지 않습니다.',
+  html:`<p>나이스 등 시스템 데이터는 데이터세트 관리기준표에 따라 관리하다가, 보존기간이 끝나면 관리권한을 넘기는 방식으로 교육(지원)청 기록관에 이관하고 기록물법 절차로 평가·폐기합니다.</p><div class="note red">개인정보 보호를 이유로 학교에서 데이터세트를 삭제하지 않습니다. 단, 학교폭력 조치사항처럼 개별 법령에 삭제 규정이 있는 경우는 그 규정을 따릅니다.</div>`},
+ {id:'exam',grp:'그 밖의',title:'시험기록물',ref:'지침 5.2 · 해석례 4',
+  sum:'평가원안과 지필평가 답안지. 초등 수행평가지는 관리 대상 범위 밖입니다.',
+  html:`<ul class="dots"><li><b>평가원안</b>: 담당 교사가 모아 해당 단위과제에 등록 (예: ○○○○학년도 ○학기 중간고사 평가원안)</li><li><b>답안지</b>: 시험유형·학년·반별로 정리해 한 묶음을 1권·1건으로 등록 (예: ○○○○학년도 ○학기 중간고사 답안지(○학년)). 보존용 표지·집게 없이 편철해도 됩니다. 시험지에 답을 쓴 경우도 같습니다.</li><li>이의신청 기간이 끝나면 문서고에 보관하다 기록관으로 이관합니다.</li></ul>
+  <div class="note">초등학교 수행평가지는 지침의 관리 대상에 포함되지 않습니다. 다만 학생 평가와 관련해 관리할 필요가 있으면 공공기록물로 관리할 수 있습니다. <span class="muted">(해석례 4)</span></div>`},
+ {id:'closing',grp:'그 밖의',title:'폐교 기록물',ref:'지침 7',
+  sum:'통폐합·폐교 때 기록물 인계·인수 절차.',
+  html:`<ol class="steps"><li><b>사전 준비</b>: 기록관과 협의하고, 문서고와 캐비닛의 모든 기록물을 조사해 보유기록물 목록을 만들어 기록관·승계학교에 보냅니다. 미정리 기록물은 인계 전에 정리합니다.</li><li><b>인계·인수 계획</b>: 대상 목록, 정리·포장, 일정, 인력, 배차를 담습니다.</li><li><b>승계학교가 있으면</b> 승계학교가 모두 인수하는 것이 원칙입니다. 공간이 부족하면 기록관과 협의해 일부를 기록관으로 이관합니다. <b>폐교의 공인은 승계학교가 있어도 기록관으로</b> 인계합니다.</li><li><b>승계학교가 없으면</b> 모두 기록관으로 인계합니다.</li><li>종이 기록물은 상자에 담고 겉면에 일련번호와 목록을 붙여 대조한 뒤 밀봉합니다. 전자기록물은 과제카드 종료요청 → 인계등록·인계요청으로 관리권한을 넘깁니다.</li><li>인수 기관은 목록과 실물을 대조하고, <b>생산 당시 학교명 그대로</b> 보존합니다. 표지 교체나 재편철을 하지 않습니다.</li></ol>`}
+];
+
+/* ================= 데이터: 판별기 ================= */
+// v: ok=기록물(등록) / no=관리대상 아님·하면 안 됨 / may=경우에 따라
+const JUDGE=[
+ {c:'사진·영상',q:'행사 사진을 학교 누리집에만 올렸어요. 따로 등록해야 하나요?',v:'ok',vt:'등록 대상',a:'업무로 찍은 사진·영상은 시청각기록물입니다. 누리집 게시물은 기록물 보존 방법이 아니므로 업무관리시스템에 등록합니다.',gj:'누리집에 올릴 때 K-에듀파인에도 전자기안문으로 함께 등록하세요. 누리집에 쓴 설명을 그대로 복사해 내용요약에 쓰면 편합니다.',r:'지침 6.2 · FAQ 17',go:'helper'},
+ {c:'사진·영상',q:'업무 중 현장 사진을 찍고, 문서에는 “사진 있음”이라고만 썼어요.',v:'ok',vt:'등록 대상',a:'그 사진도 공공기록물입니다. 관련 문서에 첨부하고, 첨부할 수 없으면 분리등록하거나 비전자기록물로 등록합니다.',r:'FAQ 17',go:'helper'},
+ {c:'사진·영상',q:'1년 동안 찍은 행사 사진을 연말에 CD 한 장에 모아 등록해도 되나요?',v:'no',vt:'권장하지 않음',a:'시청각기록물은 하나의 사안(주제·행사)별로 내용을 알 수 있게 골라 등록합니다. 생산정보 없이 매체만 등록하지 않도록 유의합니다.',gj:'광주 동부 안내는 1년치를 한 매체에 담아 등록하지 말고 행사별로 문서등록대장에 등록하도록 합니다.',r:'지침 6.2',go:'helper'},
+ {c:'사진·영상',q:'학교 홍보 동영상 DVD, 교직원 연수용 영상도 기록물인가요?',v:'ok',vt:'등록 대상',a:'업무로 만든 시청각기록물입니다. 제작·배포 과정의 기안문에 첨부·분리등록하거나 비전자기록물로 등록합니다.',r:'FAQ 16'},
+ {c:'사진·영상',q:'졸업앨범은 언제 어떻게 등록하나요?',v:'ok',vt:'등록 대상',a:'졸업앨범은 시청각기록물(사진·필름류)입니다. 발간되면 즉시 업무관리시스템에 등록합니다. 책자와 CD 형태 모두 포함됩니다.',r:'지침 6.2'},
+ {c:'회의',q:'회의를 녹음했어요. 녹음 의무 회의는 아닌데요.',v:'ok',vt:'등록 대상',a:'녹음 의무 회의가 아니더라도 회의 과정에서 녹음기록이 생산되었다면 등록·관리해야 합니다.',r:'FAQ 13'},
+ {c:'회의',q:'위원회를 서면회의로 했어요. 회의록을 안 써도 되나요?',v:'ok',vt:'회의록 작성',a:'회의록 의무가 있는 회의라면 방식과 관계없이 작성합니다. 서면회의 일정, 위원명단, 안건, 서면의견, 의결서를 담습니다.',r:'FAQ 14'},
+ {c:'회의',q:'종이 회의록을 스캔해서 올렸어요. 종이는 버려도 되나요?',v:'no',vt:'버리면 안 됨',a:'스캔파일은 원본 효력이 없습니다. 종이 원본 회의록을 보존기간까지 비전자기록물로 관리합니다.',r:'FAQ 15'},
+ {c:'회의',q:'의결이 없는 교직원회의도 회의록을 써야 하나요?',v:'may',vt:'경우에 따라',a:'시행령이 정한 “주요 직위자가 참석하는 회의”는 참석 여부로, “주요 직위자를 구성원으로 하는 회의”는 구성원 여부로 의무가 정해집니다. 해당하는지 관할 기록관에 확인하세요.',r:'해석례 8'},
+ {c:'문서·서류',q:'수기 출석부, 나이스에 입력했으니 버려도 되나요?',v:'no',vt:'버리면 안 됨',a:'수기 출석부도 학생 학교생활 관리와 관련된 공공기록물입니다. 전산 자료의 정확성을 증빙하기 위해 일정 기간 보존합니다(해석례는 관련 지침상 5년 보존을 안내).',r:'해석례 5'},
+ {c:'문서·서류',q:'초등학교 수행평가지도 기록물로 관리해야 하나요?',v:'may',vt:'의무 아님',a:'지침이 정한 관리 대상(평가원안·지필평가 답안지)에는 포함되지 않습니다. 다만 학생 평가와 관련해 필요하면 공공기록물로 관리할 수 있습니다.',r:'해석례 4'},
+ {c:'문서·서류',q:'지필평가 답안지와 평가원안은요?',v:'ok',vt:'등록 대상',a:'시험기록물입니다. 원안은 담당 교사가 모아 등록하고, 답안지는 묶음 1권을 1건으로 등록합니다. 이의신청 기간이 끝나면 문서고에 보관하다 이관합니다.',r:'지침 5.2'},
+ {c:'문서·서류',q:'학부모 동의서를 앱(상용 애플리케이션)으로 받았어요.',v:'ok',vt:'출력해서 등록',a:'종이로 받은 동의서와 똑같이 출력해서 비전자기록물로 등록하고 사안별로 편철합니다.',r:'FAQ 12 · 지침 5.7'},
+ {c:'문서·서류',q:'종이 동의서에 개인정보가 많아요. 개인정보법에 따라 바로 파기해도 되나요?',v:'no',vt:'임의 파기 불가',a:'동의서·신청서·설문지는 개인정보법이 아니라 기록물법 절차에 따라 관리하다가 보존기간이 지나면 정해진 절차로 폐기합니다.',r:'지침 5.7'},
+ {c:'문서·서류',q:'지출 증빙서류를 스캔해 K-에듀파인에 붙였어요. 종이 원본은요?',v:'no',vt:'버리면 안 됨',a:'스캔 첨부파일은 원본이 아닙니다. 회계 지출서류 원본은 따로 보존·관리합니다. (전자세금계산서처럼 전자서명된 증빙은 그 자체가 원본)',r:'FAQ 5 · 해석례 6'},
+ {c:'문서·서류',q:'외부에서 이메일·팩스로 받은 문서는 어떻게 하나요?',v:'ok',vt:'출력해서 접수 등록',a:'출력해서 비전자기록물로 접수 등록하고, 접수등록번호를 표기해 편철합니다. 가능하면 「문서24」로 전자 수신을 권장합니다.',r:'FAQ 7'},
+ {c:'문서·서류',q:'보건일지를 프로그램으로 쓰고 있어요.',v:'ok',vt:'출력해서 등록',a:'프로그램으로 작성한 보건일지도 출력해서 비전자기록물로 등록합니다.',r:'지침 5.5'},
+ {c:'문서·서류',q:'손으로 쓴 급식일지, CP·CCP 일지는요?',v:'ok',vt:'학년도 단위 등록',a:'수기 급식일지는 학년도 단위로, CP·CCP 일지는 학년도 마감 때 출력해 비전자기록물로 등록합니다.',r:'지침 5.6'},
+ {c:'문서·서류',q:'나이스에서 만드는 대장도 출력해서 종이 대장으로 보관해야 하나요?',v:'no',vt:'출력하지 않음',a:'법령·지침에서 따로 출력하도록 정한 경우가 아니면 출력하지 않고 시스템의 데이터세트 관리기준표에 따라 관리합니다.',r:'지침 6.4'},
+ {c:'문서·서류',q:'업무협약서(MOU)를 맺었어요.',v:'ok',vt:'등록 대상',a:'증서 원본은 일반문서로 관리하고, 물리적 형태가 다르면 분리등록합니다. 함께 받은 기념 형상물은 행정박물로 등록합니다.',r:'FAQ 23'},
+ {c:'문서·서류',q:'학교 차량 운행일지(종이)도 기록물인가요?',v:'ok',vt:'등록 대상',a:'업무와 관련해 생산한 기록물이므로 보존가치에 따라 보존기간을 정해 관리합니다.',r:'FAQ 4'},
+ {c:'파일·보안',q:'개인정보가 든 붙임파일에 비밀번호를 걸어서 올려도 되나요?',v:'no',vt:'안 됨',a:'암호를 걸면 비밀번호를 잃었을 때 열 수 없고, 이관 뒤 보존 형식 변환도 불가능합니다. 암호 대신 열람범위 지정(열람불가·부서 등) 기능을 쓰세요.',r:'지침 4.2.2 · FAQ 27'},
+ {c:'파일·보안',q:'첨부파일을 .egg나 .alz로 압축해서 올려도 되나요?',v:'no',vt:'안 됨',a:'기록관리시스템과 호환되는 압축 외에는 원칙적으로 허용되지 않습니다. 상용 압축 형식은 다른 기관에서 열람할 때 문제가 생깁니다.',r:'지침 4.2.2'},
+ {c:'파일·보안',q:'문서 제목에 학생 이름이 들어갔어요. 제목만 고쳐도 되나요?',v:'no',vt:'수정 불가',a:'등록된 전자문서의 제목은 진본성 보장을 위해 고칠 수 없습니다. 임의로 고치면 기록물법 벌칙 대상이 될 수 있습니다. 처음 기안할 때 제목에 개인정보를 넣지 않도록 주의하세요.',r:'해석례 7'},
+ {c:'파일·보안',q:'개인정보 보유기간이 지난 나이스 데이터를 지워도 되나요?',v:'no',vt:'임의 삭제 불가',a:'데이터세트도 기록물이므로 기록물법의 평가·폐기 절차로 처리합니다. 학교폭력 조치사항처럼 개별 법령에 삭제 규정이 있는 경우는 예외입니다.',r:'지침 6.7 · FAQ 26'},
+ {c:'파일·보안',q:'보존기간이 지난 서류, 학교에서 직접 폐기해도 되나요?',v:'no',vt:'학교 자체 폐기 불가',a:'폐기는 교육(지원)청 기록관이 주관합니다. 기록관이 학교 의견을 듣고 전문요원 심사와 평가심의회를 거쳐 폐기합니다.',r:'지침 4.2.8',go:'proc/dispose'},
+ {c:'물건·간행물',q:'학교가 대회에서 받은 트로피·우승기는요?',v:'ok',vt:'행정박물',a:'학교가 받은(개인 제외) 상장·트로피·우승기는 행정박물 선별기준에 해당합니다. 책임자가 행정박물 관리대장에 등록합니다.',r:'지침 6.6'},
+ {c:'물건·간행물',q:'사용이 끝난 학교 관인은 어떻게 하나요?',v:'ok',vt:'이관',a:'관보에 폐기공고를 하고, 인영을 확인할 수 있는 폐기공고문을 붙여 교육청 기록관으로 이관합니다.',r:'FAQ 21'},
+ {c:'물건·간행물',q:'개교 기념 표지석, 대형 현수막도 보관해야 하나요?',v:'may',vt:'선별',a:'자원·비용·보존가치를 따져 선정합니다. 탁본·사진으로 내용과 모습을 남겼다면 실물을 관리하지 않아도 됩니다.',r:'FAQ 25'},
+ {c:'물건·간행물',q:'외국 방문단에게 선물을 받았어요.',v:'may',vt:'금액에 따라 신고',a:'미화 100달러·한화 10만원 이상이면 기관장에게 신고합니다. 영구보존이 필요한 선물은 영구기록물관리기관으로 이관합니다.',r:'FAQ 24'},
+ {c:'물건·간행물',q:'학교 소식지, 학교 홍보 브로슈어를 만들었어요. 발간등록번호가 필요한가요?',v:'no',vt:'생략 가능',a:'소식지·안내지, 홍보 브로슈어, 학교안내도 등 홍보자료는 발간등록을 생략할 수 있는 유형입니다. 발간 결재문서와 원고는 일반문서로 등록합니다.',r:'지침 6.3'},
+ {c:'물건·간행물',q:'개교 ○○주년 기념 학교사를 펴냅니다.',v:'ok',vt:'발간등록 신청',a:'생략 유형이 아닌 간행물이므로 인쇄 의뢰 전에 발간등록번호를 받아 표지에 표기하고, 발간 15일 이내에 3부씩 송부합니다.',r:'지침 6.3',go:'topic/pub'},
+ {c:'물건·간행물',q:'학교 시설공사 도면을 받았어요.',v:'may',vt:'발주처에 따라',a:'학교 자체 발주 공사일 때만 학교가 등록합니다. 교육(지원)청 등 외부 기관이 주관한 공사라면 학교에서 등록하지 않습니다.',r:'지침 6.5',go:'topic/drawing'}
+];
+
+/* ================= 데이터: 책임자 절차 ================= */
+const PROCS=[
+ {id:'appoint',title:'책임자 지정과 역할',ref:'지침 4.1',
+  intro:'학교장은 업무분장으로 기록물관리책임자를 지정하고, 공백이 없도록 정·부 또는 대행자를 지정합니다.',
+  checks:['업무분장에 학교기록물관리책임자 지정','정·부 또는 대행자 지정','교직원에게 등록·편철·정리 의무와 보관 책임 안내'],
+  more:`<h3>책임자가 맡는 일</h3><ul class="dots"><li>기록물 등록·관리</li><li>학교 기록관리기준표 단위과제카드 작성·관리, 작성기준 수립</li><li>기록물 정리·보관·이관</li><li>간행물 등록·관리</li><li>그 밖의 학교 기록물 관리</li></ul><p>업무분장 작업은 학교 연장통의 「업무분장 한눈에」, 인수인계는 ${'{hand}'}를 함께 쓰면 좋습니다.</p>`},
+ {id:'sort',title:'전년도 기록물 정리 (2월 말까지)',ref:'지침 4.2.4 · FAQ 8',
+  intro:'기록물은 1월 1일 시작해 12월 31일 종결하는 것이 원칙입니다. 책임자 주관으로 다음 해 2월 말까지 전년도 기록물을 정리합니다.',
+  checks:['적절한 단위과제(카드)에 편철되었는지 확인, 오편철은 재편철','미등록 기록물 추가 등록','등록정보와 실물이 일치하는지 확인하고 미비점 보완','열람범위·공개여부 확인 후 필요하면 수정 (수정 사유·수정자 기록)','종이 기록물 쪽수 확인 후 기록물철 단위 면표시 확정','보존상자 편성 (생산연도별·보존기간별)','종이 기록물철에 전자기록물 사본이 섞였는지 확인, 사본은 분리하거나 사본 표시'],
+  more:`<div class="note">공개로 분류된 기록물 중 단순 실수로 공개여부가 잘못된 것은 정리가 끝나기 전에 고치고, <b>수정 사유와 수정한 사람</b>을 기록으로 남깁니다.</div>`},
+ {id:'report',title:'생산현황 통보 (5월 31일까지)',ref:'지침 4.2.5 · FAQ 9·10',
+  intro:'2월 말 정리가 끝나면 5월 31일까지 업무관리시스템으로 관할 기록관에 전년도 생산현황을 통보합니다. 세부 사항은 국가기록원의 그해 생산현황통보 지침을 따릅니다.',
+  checks:['국가기록원 그해 생산현황통보 지침 확인','전자·비전자문서(대장·도면·카드 포함) 현황','회의록 목록','시청각기록물 목록 (졸업앨범 포함)','행정박물 목록','간행물 목록 (학교○○년사, 교지, 학교규정집 등)','업무관리시스템으로 통보'],
+  more:`<p class="muted">비전자기록물도 통보에 포함합니다. 기록물을 원활히 수집·이관하고 국가 보존시설 정책에 쓰기 위한 자료입니다.</p>`},
+ {id:'transfer',title:'기록관 이관',ref:'지침 4.2.6 · FAQ 11',
+  intro:'학교는 보존기간 기산일부터 2년 범위에서 보관할 수 있고, 지나면 기록관이 정한 일정에 따라 이관합니다. 업무관리시스템으로 만든 전자기록물은 1년 단위로 전년도분을 이관합니다.',
+  checks:['기록관과 이관 일정·대상 목록 협의','소관 교직원에게 일정과 목록 통보','교직원: 종이 기록물 정리 상태 확인·보완 후 목록과 함께 책임자에게 인계','사본 혼입 확인 (분리 또는 사본 표시)','종이 기록물: 단위과제카드별 편철 → 보존상자에 넣어 이관','전자기록물: 업무관리시스템에서 정리 완료 후 전자적으로 이관'],
+  more:`<h3>계속 써야 하는 기록물이 있다면</h3><ul class="dots"><li><b>이관시기 연장</b>: 민원·소송 등으로 필요하면 기록관과 협의해 기산일부터 10년 범위에서 단위과제카드 단위로 연장. 「기록물 이관시기 연장신청서」(시행규칙 별지 제3호) 제출</li><li><b>비치기록물 지정</b>: 기준표에 비치여부·사유·기간을 적고 학교에서 계속 활용 (예: 졸업대장)</li></ul>`},
+ {id:'dispose',title:'평가·폐기 의견 제출',ref:'지침 4.2.8',
+  intro:'학교 기록물 폐기는 교육(지원)청 기록관이 주관합니다. 학교는 자체적으로 폐기할 수 없습니다.',
+  checks:['기록관의 의견 제출 요청 접수','소관 교직원에게 의견 요청','관련 법령·업무 내용 검토 → 폐기·보존기간 재책정·보류 의견과 사유','의견 취합·조정','학교장 결재 후 기록관에 제출']},
+ {id:'reclass',title:'공개 재분류',ref:'지침 4.2.9',
+  intro:'기록물은 공개가 원칙이며 정보공개법 제9조제1항의 사유가 있을 때만 비공개합니다. 비공개라도 생산연도 종료 후 30년이 지나면 원칙적으로 공개합니다.',
+  checks:['이관할 때 공개여부 재분류','기록관이 비공개 기록물 의견을 요청하면 소관 교직원 의견 수렴','의견 취합·조정 후 학교장 결재, 기록관 제출'],
+  more:`<p class="muted">이관 뒤 비공개·부분공개 기록물은 기록관이 5년마다 재분류합니다.</p>`},
+ {id:'vault',title:'문서고 관리',ref:'지침 4.2.10 · 부속서 A~C',
+  intro:'이관 전까지 기록물을 안전하게 두는 곳입니다. 기록관 서고에 준해 보안·시설·환경을 관리합니다.',
+  checks:['이중잠금장치 설치','제한구역 설정·표시 (부속서 A)','열람공간 등 누구나 드나드는 공간과 분리','보존문서기록대장 비치 (전자파일 가능)','기록물 반출·반입대장 비치','문서고 출입대장 비치','온·습도계 1대, 가스식 휴대형 소화기','항온항습기·제습기 설치','온도 20±2℃, 습도 50±5% 유지','직사광선 차단, 조도 100~300lux','음식물 반입 금지, 불필요한 물품 비치 금지'],
+  more:`<p class="muted">위치는 습기·누수를 고려해 지하보다 지상, 관리를 고려해 학교 밖보다 안을 권합니다. 문서고 보안은 ${'{sec}'}와 함께 보세요.</p><div class="btnrow"><button class="btn ghost sm" data-go="form/A">부속서 A 제한구역 표시</button><button class="btn ghost sm" data-go="form/B1">부속서 B 대장</button><button class="btn ghost sm" data-go="form/C">부속서 C 체크리스트</button></div>`},
+ {id:'read',title:'열람·반출',ref:'지침 4.2.11',
+  intro:'기록물법·개인정보보호법·정보공개법을 지켜 열람과 대여를 관리합니다.',
+  checks:['지정된 장소에서 열람 제공 (복제본이 있으면 원본 대신 제공 가능)','보존기간 30년 이상 종이 원본 열람은 책임자 입회','30년 이상 기록물은 서고 밖 반출 금지 원칙, 부득이하면 반출·반입대장 작성','학교 밖 반출은 반출·반입서 작성 → 학교장 승인 → 책임자 제출']},
+ {id:'standard',title:'기록관리기준표·단위과제카드',ref:'지침 4.2.7',
+  intro:'학교는 「학교 공통업무 보존기간 준칙」에 따라 단위과제를 씁니다.',
+  checks:['준칙 개정 의견은 관할 교육(지원)청 기록관에 제출','교직원의 카드 신설·변경·폐지 요청 접수','관할 교육(지원)청 담당자에게 반영 요청'],
+  more:`<div class="note">2026년 1월 국가기록원이 「학교 및 교육(행정)기관 공통업무 보존기간 준칙」 개정을 안내했습니다. 보존기간은 최신 준칙으로 확인하세요.</div>`},
+ {id:'artifactmg',title:'행정박물 관리대장',ref:'지침 6.6',
+  intro:'업무관리시스템에 행정박물 등록 기능이 없어 책임자가 관리대장을 따로 만들어 관리합니다.',
+  checks:['학교 자체 선별기준 정하기','관리대장(E.1) 작성','보유목록(E.2) 작성','라벨로 등록번호 부착 (분리되는 부분 포함)','생산현황 통보 때 행정박물 목록 포함'],
+  more:`<div class="btnrow"><button class="btn ghost sm" data-go="form/E1">E.1 관리대장</button><button class="btn ghost sm" data-go="form/E2">E.2 보유목록</button><button class="btn ghost sm" data-go="topic/artifact">행정박물 안내</button></div>`}
+];
+
+/* ================= 데이터: 연간 달력 ================= */
+// m: 1~12, 0=연중(기록관 일정 등)
+const CAL=[
+ {m:1,when:'1월~',t:'전년도 기록물 정리 시작',d:'2월 말까지 마무리. 교직원에게 정리 항목 안내',p:'sort'},
+ {m:2,when:'2월 말',t:'전년도 기록물 정리 마감',d:'오편철·미등록·공개여부·면표시·보존상자 확인',p:'sort'},
+ {m:2,when:'학년도 말',t:'학교생활기록부 정정대장 출력·편철',d:'증빙자료와 함께 편철',tp:'hakjeok'},
+ {m:2,when:'졸업 후',t:'졸업대장 출력·등록',d:'등록일은 졸업일, 건명은 학년도',tp:'hakjeok'},
+ {m:2,when:'학년도 말',t:'수기 급식일지·CP/CCP 일지 등록',d:'학년도 단위로 비전자기록물 등록',tp:'meal'},
+ {m:3,when:'새 학년',t:'기록물관리책임자 지정 확인',d:'업무분장의 정·부 또는 대행자 확인',p:'appoint'},
+ {m:3,when:'새 학년',t:'단위과제카드 정비',d:'새 업무에 필요한 카드 신설·변경 요청 받기',p:'standard'},
+ {m:5,when:'5월 31일',t:'전년도 생산현황 통보',d:'업무관리시스템으로 관할 기록관에 통보',p:'report'},
+ {m:12,when:'12월 31일',t:'올해 기록물 종결',d:'다음 해 정리 일정 미리 안내',p:'sort'},
+ {m:0,tr:'기록관이 일정을 알리면',when:'기록관 일정',t:'기록관 이관',d:'전자기록물은 1년 단위, 종이는 2년 보관 후',p:'transfer'},
+ {m:0,tr:'기록관이 폐기 의견을 물으면',when:'요청 시',t:'폐기 의견 제출',d:'교직원 의견 취합 → 학교장 결재 → 제출',p:'dispose'},
+ {m:0,tr:'기록관이 공개 의견을 물으면',when:'요청 시',t:'공개 재분류 의견 제출',d:'비공개 기록물 공개여부 의견',p:'reclass'},
+ {m:0,tr:'행사가 끝나면',when:'행사 후',t:'시청각기록물 등록 독려',d:'행사별로 바로 등록하도록 안내',go:'helper'},
+ {m:0,tr:'간행물을 펴내면 15일 안에',when:'발간 후 15일',t:'간행물 송부',d:'기록관·영구기록물관리기관·국가기록원 각 3부',tp:'pub'},
+ {m:0,tr:'수시로',when:'수시',t:'문서고 점검',d:'잠금·온습도·대장 비치 확인',p:'vault'}
+];
+
+/* ================= 데이터: 서식 ================= */
+const FORMS=[
+ {id:'A',title:'부속서 A. 문서고 제한구역 표시',d:'제한구역 표시(필수), 관리책임자 정·부 표시, 출입 금지 문구(선택)'},
+ {id:'B1',title:'부속서 B.1 보존문서기록대장',d:'위치·기록물철·이력 정보'},
+ {id:'B2',title:'부속서 B.2 기록물 반출·반입대장',d:'반출·반입 일자, 신청자, 사유, 확인'},
+ {id:'B3',title:'부속서 B.3 기록물 열람대장',d:'열람 일자, 열람자, 방법, 사유'},
+ {id:'B4',title:'부속서 B.4 문서고 출입대장',d:'출입 일시, 인적사항, 사유, 퇴실'},
+ {id:'C',title:'부속서 C. 문서고 보안관리 체크리스트',d:'보안제도 운영·시설보안 점검'},
+ {id:'D',title:'부속서 D. 회의록 작성 예시',d:'회의명부터 결정사항·표결까지'},
+ {id:'E1',title:'부속서 E.1 행정박물 관리대장',d:'식별·관리정보 카드형'},
+ {id:'E2',title:'부속서 E.2 행정박물 보유목록',d:'유형·형태·재질·크기·수량'},
+ {id:'IX',title:'시청각기록물 색인목록',d:'사진·필름류 / 녹음·동영상류 (내 색인목록에서 채워 인쇄)'}
+];
+const FORM_TABLE={
+ B1:{h:['연번','보관장소','서가번호','상자번호','관리번호','부서명','생산연도','보존기간','단위과제','단위과제카드명','유형','보존기간 만료일','공개구분','이관일자','평가심의 일자','평가심의 결과','재책정 보존기간','공개재분류일','전자화 여부'],rows:15,land:true},
+ B2:{h:['연번','반출일자','반입일자','신청자','관리번호','제목','반출 사유','확인(담당자)','확인(확인자)'],rows:20},
+ B3:{h:['연번','열람일자','열람자','관리번호','제목','열람 방법','열람 사유','확인(담당자)','확인(확인자)'],rows:20},
+ B4:{h:['연번','출입일시','직급','성명','출입사유','퇴실일시','확인(담당자)','확인(확인자)'],rows:20},
+ E2:{h:['일련번호','유형','형태','생산부서','생산연도','제목 및 내용','재질','크기','수량','비고'],rows:20,land:true}
+};
+
+/* ================= 상태 ================= */
+let GJ=LS.get(K.gj,true);
+function applyGJ(){document.body.classList.toggle('gj',GJ);$('#gjchip').classList.toggle('on',GJ)}
+$('#gjchip').addEventListener('click',()=>{GJ=!GJ;LS.set(K.gj,GJ);applyGJ();toast(GJ?'광주 기준을 표시합니다':'전국 공통 기준만 표시합니다');if(cur==='helper')keepScroll(render)});
+applyGJ();
+
+/* ================= 라우터 (해시 없음) ================= */
+let cur='home';
+const URL0=()=>location.pathname+location.search;
+function H(method,state){
+  try{history[method](state,'',URL0());return}catch(e){}
+  try{history[method](state,'');return}catch(e){}
+}
+function go(v){
+  cur=v;SS.set(K.view,v);
+  const d=((history.state&&history.state.d)||0)+1;
+  H('pushState',{v,d});
+  render();window.scrollTo(0,0);
+}
+window.addEventListener('popstate',e=>{
+  const st=e.state;
+  if(!st||st.guard){cur='home';SS.set(K.view,cur);H('pushState',{v:'home',d:1});render();window.scrollTo(0,0);return}
+  cur=st.v||'home';SS.set(K.view,cur);render();
+});
+$('#logo').addEventListener('click',()=>{if(cur!=='home')go('home')});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.getAttribute('data-go'));return}
+  if(e.target.closest('[data-back]')){e.preventDefault();if(history.state&&history.state.d>1)history.back();else go('home')}
+});
+const AR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const HM='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
+const backBtn=(label)=>label==='처음으로'
+  ?`<nav class="navrow"><button class="back" data-go="home">${HM}처음으로</button></nav>`
+  :`<nav class="navrow"><button class="back" data-back>${AR}뒤로</button><button class="back home" data-go="home">${HM}처음으로</button></nav>`;
+
+function regMap(){
+  const ink='#1D2633',seal='#C0392B',mute='#9AA6B2';
+  const lab=(x,y,w)=>`<g><rect x="${x}" y="${y}" width="${w||54}" height="22" fill="#fff" stroke="${seal}" stroke-width="1.6"/><line x1="${x}" y1="${y+11}" x2="${x+(w||54)}" y2="${y+11}" stroke="${seal}" stroke-width=".8"/><text x="${x+(w||54)/2}" y="${y+8.5}" font-size="6.6" text-anchor="middle" fill="${seal}" font-weight="700">○○초-1234</text><text x="${x+(w||54)/2}" y="${y+19}" font-size="6" text-anchor="middle" fill="${seal}">(2026. 3. 4.)</text></g>`;
+  const F=[
+   ['인화사진·필름',`뒷면이나 봉투의 좌측 상단`,`<rect x="22" y="14" width="116" height="84" fill="#F3F4F2" stroke="${ink}" stroke-width="1.6"/><text x="80" y="66" font-size="10" text-anchor="middle" fill="${mute}">사진 뒷면</text>${lab(28,20)}`],
+   ['앨범','좌측 상단 여백',`<rect x="26" y="10" width="108" height="92" fill="#fff" stroke="${ink}" stroke-width="1.6"/><rect x="26" y="10" width="9" height="92" fill="${ink}"/><rect x="48" y="44" width="36" height="26" fill="#E3E7EB"/><rect x="90" y="44" width="36" height="26" fill="#E3E7EB"/><rect x="48" y="74" width="36" height="22" fill="#E3E7EB"/>${lab(41,15)}`],
+   ['CD·DVD, 테이프','보호케이스·보존용기 좌측 상단',`<rect x="30" y="10" width="100" height="92" fill="#fff" stroke="${ink}" stroke-width="1.6"/><circle cx="84" cy="64" r="30" fill="#EEF1F4" stroke="${mute}"/><circle cx="84" cy="64" r="6" fill="#fff" stroke="${mute}"/>${lab(35,15)}`],
+   ['도면','보존봉투·겉표지 좌측 상단, 튜브는 몸통',`<rect x="12" y="22" width="92" height="74" fill="#fff" stroke="${ink}" stroke-width="1.6"/><polyline points="12,22 58,48 104,22" fill="none" stroke="${mute}"/>${lab(17,27,48)}<rect x="114" y="12" width="32" height="88" rx="16" fill="#fff" stroke="${ink}" stroke-width="1.6"/><rect x="114" y="44" width="32" height="14" fill="#fff" stroke="${seal}" stroke-width="1.6"/>`],
+   ['행정박물','손상 없는 라벨에 적어 붙이고, 받침·상자에도',`<path d="M58 16h44v20a22 22 0 0 1-44 0z" fill="#fff" stroke="${ink}" stroke-width="1.6"/><path d="M58 22h-10a10 10 0 0 0 10 14M102 22h10a10 10 0 0 1-10 14" fill="none" stroke="${ink}" stroke-width="1.4"/><rect x="74" y="58" width="12" height="12" fill="${ink}"/><rect x="50" y="70" width="60" height="28" fill="#fff" stroke="${ink}" stroke-width="1.6"/>${lab(53,73)}`],
+   ['저장매체 속 파일','제목을 폴더명으로, 등록번호와 함께',`<path d="M18 30h40l8 8h76v58H18z" fill="#fff" stroke="${ink}" stroke-width="1.6"/><rect x="26" y="52" width="108" height="20" fill="#fff" stroke="${seal}" stroke-width="1.6"/><text x="80" y="65.5" font-size="7" text-anchor="middle" fill="${seal}" font-weight="700">등록번호_날짜_행사_인물_장소</text><text x="80" y="88" font-size="9" text-anchor="middle" fill="${mute}">폴더 이름 규칙</text>`]
+  ];
+  return `<div class="rmap">${F.map(f=>`<figure><svg viewBox="0 0 160 112" role="img" aria-label="${f[0]} 등록번호 표기 위치">${f[2]}</svg><figcaption><b>${f[0]}</b>${f[1]}</figcaption></figure>`).join('')}</div><p class="muted" style="margin-top:4px">붉은 칸이 등록번호를 적는 자리입니다. 첫 줄은 학교명-번호, 둘째 줄은 생산·접수일자입니다. ${ref('지침 6.2·6.5·6.6')}</p>`;
+}
+function fillLinks(h){return h.replace(/\{regmap\}/g,()=>regMap()).replace(/\{(doc|sec|rec|gov|vio|hand)\}/g,(m,k)=>siteLink(k))}
+
+function render(){
+  closeDrawer();
+  const app=$('#app');const v=cur;
+  let h='';
+  if(v==='home')h=vHome();
+  else if(v==='staff')h=vStaff();
+  else if(v==='mgr')h=vMgr();
+  else if(v==='helper')h=vHelper();
+  else if(v==='judge')h=vJudge();
+  else if(v==='topics')h=vTopics();
+  else if(v.startsWith('topic/'))h=vTopic(v.slice(6));
+  else if(v==='cal')h=vCal();
+  else if(v==='procs')h=vProcs();
+  else if(v.startsWith('proc/'))h=vProc(v.slice(5));
+  else if(v==='forms')h=vForms();
+  else if(v.startsWith('form/'))h=vForm(v.slice(5));
+  else if(v==='index')h=vIndex();
+  else if(v.startsWith('search/'))h=vSearch(decodeURIComponent(v.slice(7)));
+  else if(v==='search')h=vSearch('');
+  else {cur='home';h=vHome()}
+  app.innerHTML=h;
+  if(v==='helper')bindHelper();
+  if(v==='judge')bindJudge();
+  if(v==='cal')bindCal();
+  if(v.startsWith('proc/'))bindProc(v.slice(5));
+  if(v==='index')bindIndex();
+  if(v.startsWith('form/'))bindForm(v.slice(5));
+  bindSearchBox();
+  if(v==='search'){const q=$('#sq');if(q)q.focus()}
+  document.title=(TITLES[v.split('/')[0]]||'')+(v==='home'?'':' · ')+'학교기록물 한눈에';
+  if(v==='home')document.title='학교기록물 한눈에';
+}
+const TITLES={home:'',staff:'교직원',mgr:'기록물관리책임자',helper:'시청각기록물 작성 도우미',judge:'이것도 기록물인가요?',topics:'사안·유형별 안내',topic:'안내',cal:'연간 일정표',procs:'절차',proc:'절차',forms:'서식',form:'서식',index:'내 색인목록',search:'검색'};
+
+/* ================= 검색 ================= */
+function searchBox(val){return `<form class="search" id="sform"><input id="sq" type="search" placeholder="예: 졸업앨범, 동의서, 회의록, 이관" value="${esc(val||'')}" aria-label="검색"><button class="btn" type="submit">찾기</button></form>`}
+function bindSearchBox(){const f=$('#sform');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const q=$('#sq').value.trim();if(q)go('search/'+encodeURIComponent(q))})}
+const strip=h=>String(h).replace(/<[^>]+>/g,' ').replace(/\{\w+\}/g,'');
+function vSearch(q){
+  const SUG=['졸업앨범','동의서','회의록','이관','출석부','암호','관인','문서고'];
+  if(!q)return `${backBtn()}<h1>찾기</h1>${searchBox('')}<p class="muted">자주 찾는 말</p><div class="chips">${SUG.map(w=>`<button class="chip" data-go="search/${encodeURIComponent(w)}">${w}</button>`).join('')}</div>`;
+  const ws=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const hit=s=>{s=s.toLowerCase();return ws.every(w=>s.includes(w))};
+  const B={'판별':[],'안내':[],'책임자 절차':[],'서식':[]};
+  JUDGE.forEach((j,i)=>{if(hit(j.q+' '+j.a+' '+(j.gj||'')+' '+j.c))B['판별'].push({t:j.q,s:j.vt,go:'judge',jq:i})});
+  TOPICS.forEach(t=>{const faq=(t.faq||[]).map(f=>f.join(' ')).join(' ');if(hit(t.title+' '+t.sum+' '+strip(t.html)+' '+faq))B['안내'].push({t:t.title,s:t.sum,go:'topic/'+t.id})});
+  PROCS.forEach(p=>{if(hit(p.title+' '+p.intro+' '+p.checks.join(' ')+' '+strip(p.more||'')))B['책임자 절차'].push({t:p.title,s:p.ref,go:'proc/'+p.id})});
+  FORMS.forEach(f=>{if(hit(f.title+' '+f.d))B['서식'].push({t:f.title,s:f.d,go:f.id==='IX'?'index':'form/'+f.id})});
+  const ks=Object.keys(B).filter(k=>B[k].length).sort((a,b)=>B[b].length-B[a].length);const n=ks.reduce((a,k)=>a+B[k].length,0);
+  return `${backBtn()}<h1>“${esc(q)}” 찾은 결과</h1>${searchBox(q)}
+  ${n?`<p class="muted">${n}건을 찾았습니다.</p><div class="${ks.length>1?'g2':''}" style="margin-top:8px;align-items:start">${ks.map(k=>`<div class="sbox"><h3><span class="ico">${PIC({'판별':'judge','안내':'book','책임자 절차':'checklist','서식':'form'}[k],18)}</span>${k}<em>${B[k].length}</em></h3>${B[k].map(r=>`<a href="#" data-go="${r.go}" ${r.jq!=null?`data-jq="${r.jq}"`:''}>${esc(r.t)}<small>${esc(r.s)}</small></a>`).join('')}</div>`).join('')}</div>`:`<div class="empty">찾는 내용이 없습니다. 다른 낱말로 찾아보거나 <a href="#" data-go="judge">판별기</a>를 둘러보세요.</div>`}`;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-jq]');if(a)SS.set('rec.jopen',a.getAttribute('data-jq'))},true);
+
+/* ================= 홈 ================= */
+function vHome(){
+  const d=new Date();const Y=d.getFullYear();const ds=`${Y}. ${d.getMonth()+1}. ${d.getDate()}.`;
+  return `<section class="front">
+    <div><h1>학교에서 만든 기록,<br>어디에 어떻게 남길까요</h1>
+    <p class="lead">「2025년 학교기록물 관리 지침」을 일하는 순서대로 풀었습니다. 먼저 내 자리를 골라 주세요.</p></div>
+    <figure class="regno" aria-label="등록번호 표시 예시">
+      <table><tr><td class="k" rowspan="2">생산</td><td class="n1">○○초등학교-1234</td></tr><tr><td class="n2">(${ds})</td></tr></table>
+      <figcaption>기록물에 적는 등록번호 표시</figcaption>
+    </figure>
+  </section>
+  <div class="grid2">
+    <button class="tile path" data-go="staff"><span class="ic">${IC.user}</span><span><b>교직원</b><span>행사 사진 등록, 이게 기록물인지 헷갈릴 때, 동의서·회의록·대장 처리</span></span><span class="go">›</span></button>
+    <button class="tile path" data-go="mgr"><span class="ic" style="color:var(--seal)">${IC.key}</span><span><b>기록물관리책임자</b><span>이번 달 할 일, 정리·생산현황 통보·이관, 문서고 서식</span></span><span class="go">›</span></button>
+  </div>
+
+  <h2>기록물의 일생</h2>
+  <p class="muted" style="margin-top:-4px">${Y}년에 만든 기록물이 학교를 떠나기까지입니다. 항목을 누르면 자세한 안내로 갑니다.</p>
+  ${lifeHTML(Y)}
+  <div class="legend"><span><i></i>교직원</span><span><i class="m"></i>기록물관리책임자</span><span><i class="k"></i>교육(지원)청 기록관</span><span><i class="n"></i>예외·선택</span></div>`;
+}
+
+
+function lifeHTML(Y){
+  const C=[
+   {y:Y,t:'만든 해',ev:[['s','바로 등록·편철','결재·접수 직후 K-에듀파인에, 단위과제카드로','topic/register'],['s','행사 사진·영상 등록','행사별로, 끝나는 대로','helper'],['s','12월 31일 종결','그해 기록물 마감','topic/filing']]},
+   {y:Y+1,t:'다음 해',ev:[['k','1월 1일 보존기간 시작','보존기간 기산일','proc/standard'],['m','2월 말까지 정리','오편철·미등록·공개여부·면표시 확인','proc/sort'],['m','5월 31일 생산현황 통보','관할 기록관에 업무관리시스템으로','proc/report'],['m','전자기록물 이관','1년 단위, 기록관 일정에 맞춰','proc/transfer']]},
+   {y:Y+2,t:'보관 2년째',ev:[['m','종이 기록물 이관','기산일부터 2년 안, 기록관 일정에 맞춰','proc/transfer'],['n','계속 써야 한다면','이관 연장(10년 이내) 또는 비치기록물 지정','proc/transfer']]},
+   {y:'그 뒤',t:'보존기간 끝',last:1,ev:[['k','기록관이 평가·폐기','학교는 의견만 냅니다. 직접 폐기 불가','proc/dispose'],['k','비공개는 5년마다 재분류','30년 지나면 원칙적으로 공개','proc/reclass']]}
+  ];
+  return `<div class="life">${C.map(c=>`<div class="col${c.last?' last':''}" style="position:relative"><div class="yh"><b>${c.y}${typeof c.y==='number'?'년':''}</b><span>${c.t}</span></div>${c.ev.map(e=>`<button class="ev ${e[0]}" data-go="${e[3]}"><b>${e[1]}</b>${e[2]}</button>`).join('')}</div>`).join('')}</div>`;
+}
+
+
+/* ================= 그림 기호 ================= */
+const PICS={
+ register:'<path d="M7 3h7l4 4v6"/><path d="M14 3v4h4"/><path d="M7 3v10"/><path d="M12 11v7m-3-3 3 3 3-3"/><path d="M4 16v4h16v-4"/>',
+ filing:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 3v18"/><circle cx="9" cy="8" r="1.3"/><circle cx="9" cy="16" r="1.3"/><path d="M12 8h4M12 12h4"/>',
+ hakjeok:'<path d="M12 6c-2-1.6-5-2-8-1.5v13c3-.5 6-.1 8 1.5 2-1.6 5-2 8-1.5v-13c-3-.5-6-.1-8 1.5z"/><path d="M12 6v13"/><path d="M15 9.5h2.5M15 12.5h2.5"/>',
+ consent:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 12h4"/><path d="m9 16.5 1.8 1.8L14 15"/>',
+ violence:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="M12 8v5"/><circle cx="12" cy="16" r=".6" fill="currentColor"/>',
+ health:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
+ meal:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 11h18M10 11v7M15 11v7"/><circle cx="8" cy="8.5" r=".5" fill="currentColor"/>',
+ history:'<path d="M7 4h11a2 2 0 0 1 0 4H7"/><path d="M7 4a2 2 0 0 0 0 4v10a2 2 0 0 0 2 2h9a2 2 0 0 0 0-4H9"/><path d="M11 11h4M11 14h3"/>',
+ minutes:'<path d="M4 14h16"/><path d="M6 14v6M18 14v6"/><path d="M5 4h9a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H9l-3 2v-2H5"/><path d="M7.5 7.5h4"/>',
+ av:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/>',
+ pub:'<rect x="4" y="15" width="16" height="4" rx="1"/><rect x="5" y="10" width="14" height="5" rx="1"/><rect x="6" y="5" width="12" height="5" rx="1"/><path d="M8 7.5h3"/>',
+ ledger:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M5 7h14M5 11h14M5 15h14M10 3v18"/>',
+ drawing:'<rect x="3" y="4" width="15" height="16" rx="1"/><path d="M3 9h15M3 14h15M8 4v16M13 4v16" stroke-width="1" opacity=".55"/><path d="M14 21l7-7v7z" fill="#fff"/>',
+ artifact:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3"/><path d="M8 20h8l-1-4H9z"/>',
+ dataset:'<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/>',
+ exam:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 8h4M9 11h6M9 14h3"/><path d="m14 18 4-4 1.5 1.5-4 4H14z"/>',
+ closing:'<path d="M3 20h18"/><path d="M5 20v-9h14v9"/><path d="M3 11l9-6 9 6"/><path d="M10 20v-5h4v5"/><path d="M8 14h.01M16 14h.01"/>',
+ sort:'<path d="M4 7h10M4 12h7M4 17h4"/><path d="M17 5v14m-3-3 3 3 3-3"/>',
+ report:'<path d="M21 3 3 10.5l7 2.5 2.5 7z"/><path d="m10 13 4-4"/>',
+ transfer:'<path d="M3 8h11v11H3z"/><path d="M3 8l2-4h7l2 4"/><path d="M14 13h7m-3-3 3 3-3 3"/>',
+ dispose:'<rect x="4" y="4" width="16" height="7" rx="1"/><path d="M4 11h16"/><path d="M7 14v6M10 14v4M13 14v6M16 14v4"/>',
+ reclass:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/>',
+ vault:'<path d="M4 3v18M20 3v18M4 8h16M4 14h16M4 20h16"/><rect x="7" y="4.5" width="4" height="3.5"/><rect x="12" y="10.5" width="5" height="3.5"/><rect x="7" y="16.5" width="6" height="3.5"/>',
+ appoint:'<rect x="5" y="6" width="14" height="15" rx="2"/><path d="M10 3h4v4h-4z"/><circle cx="12" cy="12" r="2.2"/><path d="M8.5 18c.6-1.8 2-2.6 3.5-2.6s2.9.8 3.5 2.6"/>',
+ read:'<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/>',
+ standard:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 9v11"/>',
+ artifactmg:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v3"/><path d="M8 20h8l-1-4H9z"/>',
+ org:'<path d="M3 20h18M4 9h16L12 4z"/><path d="M6 9v9M10 9v9M14 9v9M18 9v9"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>',
+ checklist:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11"/><path d="M4 18h3"/>',
+ form:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 13h6M9 16h4"/><path d="M9 7h3"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+ judge:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+ index:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/>'
+};
+const PIC=(id,sz)=>`<svg width="${sz||28}" height="${sz||28}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PICS[id]||''}</svg>`;
+
+
+const STAMP={ok:'<svg width="SZ" height="SZ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="8.5"/></svg>',no:'<svg width="SZ" height="SZ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>',may:'<svg width="SZ" height="SZ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 4 21 19.5H3z"/></svg>'};
+const stampSvg=(v,sz)=>STAMP[v].replace(/SZ/g,sz);
+const CATPIC={'전체':'grid','사진·영상':'av','회의':'minutes','문서·서류':'consent','파일·보안':'lock','물건·간행물':'artifact'};
+
+/* ================= 교직원 ================= */
+const FAV=['av','consent','minutes','register'];
+const SHORT={av:'행사 사진·영상, 졸업앨범',consent:'개인정보가 있어도 기록물법대로',minutes:'위원회는 반드시 회의록',register:'만들거나 받으면 모두 등록'};
+function vStaff(){
+  const tile=(t,g)=>`<button class="it ${g}" data-go="topic/${t.id}" title="${esc(t.sum)}"><span class="ico">${PIC(t.id,32)}</span>${esc(t.title.replace(/\s*\(.*\)$/,''))}</button>`;
+  const pick=gs=>TOPICS.filter(t=>gs.includes(t.grp)&&!FAV.includes(t.id));
+  return `${backBtn('처음으로')}<h1>교직원</h1><p class="lead">행사 사진을 올릴 때, 이게 기록물인지 헷갈릴 때 쓰세요.</p>
+  <button class="tile hero" data-go="helper"><span class="ic">${IC.cam}</span><b>사진·영상 등록 문안 만들기</b><span>행사가 끝나면 바로 씁니다. 기안문 제목과 본문, 분리등록 정보, 폴더명, 색인목록까지 한 번에</span></button>
+  <div class="favp" style="margin-top:10px">
+    <button class="fp seal" data-go="judge"><span class="ico">${PIC('judge',30)}</span><span><b>이것도 기록물인가요?</b><span class="s">출석부, 앱 동의서, 스캔 원본</span></span></button>
+    <button class="fp" data-go="index"><span class="ico">${PIC('index',30)}</span><span><b>내 색인목록</b><span class="s">모은 건 보기와 내보내기</span></span></button>
+  </div>
+  <section class="shelf"><h2>자주 찾는 것</h2><div class="favp">${FAV.map(id=>{const t=TOPICS.find(x=>x.id===id);return `<button class="fp" data-go="topic/${t.id}"><span class="ico">${PIC(t.id,30)}</span><span><b>${esc(t.title.replace(/\s*\(.*\)$/,''))}</b><span class="s">${SHORT[id]}</span></span></button>`}).join('')}</div></section>
+  <section class="shelf"><h2>모든 주제</h2>
+    <div class="glegend"><span><i style="background:#DFE7F2"></i>사안별: 무엇에 관한 기록</span><span><i style="background:#F3E7D0"></i>유형별: 어떤 모양의 기록</span><span><i style="background:#DEE3E8"></i>기본·그 밖의</span></div>
+    <div class="igrid">${pick(['사안별']).map(t=>tile(t,'g1')).join('')}${pick(['유형별']).map(t=>tile(t,'g2')).join('')}${pick(['기본','그 밖의']).map(t=>tile(t,'g3')).join('')}</div>
+  </section>`;
+}
+function vTopics(){return vStaff()}
+
+const KEYS={register:[['즉시','결재·접수 직후 등록'],['원본','종이는 원본 보존'],['암호 금지','붙임파일']],filing:[['100매','한 철 이내'],['3단','표지·색인목록·문서']],hakjeok:[['2년','학교 보관 후 이관'],['졸업일','졸업대장 등록일']],consent:[['출력','앱 제출도 출력해 등록'],['파기 금지','기록물법 절차로']],violence:[['한 카드','같은 단위과제에 편철'],['졸업 후','사안 끝나면 이관']],health:[['출력','보건일지 비전자 등록'],['상급학교','건강기록부 이관']],meal:[['10일 전','급식 개시 보고'],['2월 말','급식현황 보고']],history:[['영구','학교역사기록물관리']],minutes:[['8가지','회의록 구성요소'],['공개','원칙']],av:[['행사별','등록 단위'],['촬영일','내용 요약에 필수']],pub:[['15일','발간 후 송부'],['3곳 × 3부','송부처와 부수']],ledger:[['1권 = 1건','등록 단위'],['첫 장','등록정보 손글씨']],drawing:[['30매','보존봉투당'],['자체 발주','학교가 등록']],artifact:[['라벨','등록번호 부착'],['관리대장','책임자가 따로']],dataset:[['삭제 금지','개인정보 보유기간 지나도']],exam:[['1묶음 = 1건','답안지 등록'],['수행평가지','관리 의무 없음']],closing:[['공인','기록관으로 인계'],['생산 당시','학교명 그대로']]};
+const GRPC={'사안별':'g1','유형별':'g2','기본':'g3','그 밖의':'g3'};
+function tband(t){const k=KEYS[t.id]||[];return `<div class="tband ${GRPC[t.grp]||'g3'}"><span class="ico">${PIC(t.id,36)}</span><h1>${esc(t.title)}</h1><p class="lead">${esc(t.sum)}</p>${k.length?`<div class="keys">${k.map(x=>`<div class="key"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}${t.id==='av'?'<div class="key gjonly"><b>15MB</b><span>넘으면 분리등록 (광주)</span></div>':''}</div>`:''}</div>`}
+function vTopic(id){
+  const t=TOPICS.find(x=>x.id===id);if(!t)return vStaff();
+  const parts=t.html.split(/(?=<h3>)/).map(x=>x.trim()).filter(Boolean);
+  const secs=parts.map((h,i)=>{const m=h.match(/^<h3>(.*?)<\/h3>/);return {i,title:m?m[1].replace(/<[^>]+>/g,''):'',h}});
+  const named=secs.filter(x=>x.title);
+  const hasFaq=t.faq&&t.faq.length;
+  const toc=(named.length+(hasFaq?1:0))>=2?`<div class="toc">${named.map(x=>`<button class="chip" data-jump="ts${x.i}">${esc(x.title)}</button>`).join('')}${hasFaq?'<button class="chip" data-jump="tsfaq">자주 묻는 질문</button>':''}</div>`:'';
+  return `${backBtn()}${tband(t)}${toc}
+  ${secs.map(x=>`<section class="tsec ${x.h.includes('{regmap}')?'plain':'card'}" id="ts${x.i}">${fillLinks(x.h)}</section>`).join('')}
+  ${hasFaq?`<section class="tsec card" id="tsfaq"><h3>자주 묻는 질문</h3>${t.faq.map(f=>`<div class="qa"><b>Q. ${esc(f[0])}</b><div class="a">${esc(f[1])} <span class="muted">(${esc(f[2])})</span></div></div>`).join('')}</section>`:''}
+  <p class="src">근거: ${esc(t.ref)} · 분류: ${t.grp}</p>`;
+}
+
+/* ================= 판별기 ================= */
+let jFilter='전체',jTab='ok';
+const VCOL=[['ok','등록·관리'],['no','하면 안 됨·대상 아님'],['may','경우에 따라']];
+function vJudge(){
+  const cats=['전체',...new Set(JUDGE.map(j=>j.c))];
+  const cnt=c=>JUDGE.filter(j=>c==='전체'||j.c===c).length;
+  return `${backBtn()}<h1>이것도 기록물인가요?</h1><p class="lead">지침 본문·FAQ·법령 해석례에 근거가 있는 상황만 담았습니다. 상황을 누르면 답이 열립니다. 여기 없는 상황은 관할 교육(지원)청 기록관에 물어보세요.</p>
+  <div class="search"><input id="jq" type="search" placeholder="상황 낱말로 거르기 (예: 사진, 출석부, 암호)" aria-label="상황 거르기"></div>
+  <div class="filters" id="jf">${cats.map(c=>`<button data-c="${c}" class="${c===jFilter?'on':''}">${PIC(CATPIC[c]||'grid',17)}${c} ${cnt(c)}</button>`).join('')}</div>
+  <div class="vtabs" id="vt">${VCOL.map(v=>`<button data-v="${v[0]}" class="${jTab===v[0]?'on':''}">${v[1].split('·')[0]}</button>`).join('')}</div>
+  <div class="board" id="jl"></div>`;
+}
+let jList=[];
+function openJudge(i){
+  const j=JUDGE[i];if(!j)return;
+  document.querySelectorAll('.jc').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));
+  const pos=jList.indexOf(i);const prev=jList[pos-1],next=jList[pos+1];
+  openDrawer(`<span class="tag ${j.v}">${esc(j.vt)}</span><h2>${esc(j.q)}</h2><p>${esc(j.a)}</p>${j.gj?`<div class="gjonly"><div class="note gj"><span class="tag gj">광주</span> ${esc(j.gj)}</div></div>`:''}
+  <p class="src" style="margin-top:6px">근거: ${esc(j.r)}</p>${j.go?`<div class="btnrow"><button class="btn sm" data-go="${j.go}">${j.go==='helper'?'작성 도우미로 만들기':'자세히 보기'}</button></div>`:''}
+  <div class="dnav">${prev!=null?`<button class="btn ghost sm" data-jopen="${prev}">‹ 이전 상황</button>`:'<span></span>'}${next!=null?`<button class="btn ghost sm" data-jopen="${next}">다음 상황 ›</button>`:''}</div>`);
+}
+function bindJudge(){
+  const draw=()=>{
+    const q=($('#jq').value||'').trim().toLowerCase();
+    const items=JUDGE.map((j,i)=>[j,i]).filter(([j])=>(jFilter==='전체'||j.c===jFilter)&&(!q||(j.q+j.a+j.vt).toLowerCase().includes(q)));
+    jList=[];
+    $('#jl').innerHTML=VCOL.map(([v,label])=>{const L=items.filter(([j])=>j.v===v);L.forEach(([,i])=>jList.push(i));return `<div class="bcol ${v} ${jTab===v?'act':''}"><h3><span class="stamp">${stampSvg(v,30)}</span>${label}<em>${L.length}</em></h3>${L.length?L.map(([j,i])=>`<button class="jc" data-i="${i}"><small>${stampSvg(j.v,12)}${esc(j.vt)}</small>${esc(j.q)}</button>`).join(''):'<div class="none">해당하는 상황이 없습니다.</div>'}</div>`}).join('');
+  };
+  const setTab=v=>{jTab=v;$('#vt').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));document.querySelectorAll('.bcol').forEach(c=>c.classList.toggle('act',c.classList.contains(v)))};
+  $('#jq').addEventListener('input',draw);
+  $('#jf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jFilter=b.dataset.c;$('#jf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+  $('#vt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.v)});
+  $('#jl').addEventListener('click',e=>{const b=e.target.closest('.jc');if(b)openJudge(+b.dataset.i)});
+  const open=SS.get('rec.jopen');
+  if(open!=null&&open!==''&&JUDGE[+open]){jFilter='전체';$('#jf').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.c==='전체'));jTab=JUDGE[+open].v}
+  draw();setTab(jTab);
+  if(open!=null&&open!==''&&JUDGE[+open]){SS.set('rec.jopen','');openJudge(+open)}
+}
+
+/* ================= 작성 도우미 ================= */
+const DEF={kind:'photo',mode:'alone',event:'',date:'',time:'',place:'',people:[{pos:'',name:'',loc:''}],scenes:[{desc:''},{desc:''},{desc:''}],big:'no',fmt:'jpg',regno:'',card:'학교역사기록물관리',store:'',media:'CD-R',summary:''};
+let D=Object.assign({},DEF,LS.get(K.draft,{}));
+if(!Array.isArray(D.people)||!D.people.length)D.people=[{pos:'',name:'',loc:''}];
+if(!Array.isArray(D.scenes)||!D.scenes.length)D.scenes=[{desc:''}];
+const saveDraft=()=>LS.set(K.draft,D);
+function seg(name,opts){return `<div class="seg" data-seg="${name}">${opts.map(o=>`<button type="button" data-v="${o[0]}" class="${D[name]===o[0]?'on':''}">${o[1]}</button>`).join('')}</div>`}
+function vHelper(){
+  const ph=['예: 개식사 및 국민의례','예: 교장 입학허가 선언','예: 6학년 대표 환영 꽃다발 전달'];
+  return `${backBtn()}<h1>사진·영상 등록 문안 만들기</h1>
+  <p class="lead">네 단계를 채우면 K-에듀파인에 붙여 넣을 문안이 아래에 바로 만들어집니다. 일시·장소·인물·내용이 있어야 10년 뒤에도 의미 있는 사진이 됩니다.</p>
+  <section class="step"><div class="sh"><span class="sn">1</span><h2>어떻게 등록할까</h2></div>
+    <div id="hflow"></div>
+    <div class="field"><label class="lb">기안문 모양</label>${seg('mode',[['alone','사진·영상만 따로 등록'],['report','결과 보고에 포함']])}</div>
+  </section>
+  <section class="step"><div class="sh"><span class="sn">2</span><h2>언제, 어디서</h2></div>
+    <div class="field"><label class="lb" for="f_event">행사명<em>*</em></label><input type="text" id="f_event" data-f="event" placeholder="예: 2026학년도 입학식" value="${esc(D.event)}"></div>
+    <div class="two">
+      <div class="field"><label class="lb" for="f_date">일시(생산일자)<em>*</em></label><input type="date" id="f_date" data-f="date" value="${esc(D.date)}"></div>
+      <div class="field"><label class="lb" for="f_time">시각</label><input type="time" id="f_time" data-f="time" value="${esc(D.time)}"></div>
+    </div>
+    <div class="field"><label class="lb" for="f_place">장소<em>*</em></label><input type="text" id="f_place" data-f="place" placeholder="예: 본교 강당" value="${esc(D.place)}"></div>
+  </section>
+  <section class="step"><div class="sh"><span class="sn">3</span><h2>누가 나오나요</h2></div>
+    <div class="field"><label class="lb">등장인물 (직위 · 성명 · 위치)</label>
+      <div id="people">${D.people.map((p,i)=>`<div class="rowin p3"><input data-p="${i}" data-k="pos" placeholder="직위 (예: 교장)" value="${esc(p.pos)}"><input data-p="${i}" data-k="name" placeholder="성명" value="${esc(p.name)}"><input data-p="${i}" data-k="loc" placeholder="위치 (예: 단상 가운데)" value="${esc(p.loc)}"><button class="x" data-delp="${i}" aria-label="삭제">×</button></div>`).join('')}</div>
+      <button class="btn ghost sm" id="addp" type="button">+ 인물 추가</button>
+      <div class="hint">사진 속 위치를 적어 두면 나중에 누가 누구인지 알 수 있습니다.</div></div>
+  </section>
+  <section class="step last"><div class="sh"><span class="sn">4</span><h2>무슨 장면인가요</h2></div>
+    <div class="field"><label class="lb">진행 순서·장면별 내용<em>*</em> <span class="muted" style="font-weight:400">한 줄이 붙임파일 하나</span></label>
+      <div id="scenes">${D.scenes.map((s,i)=>`<div class="rowin p1"><span class="n">${i+1}</span><input data-s="${i}" placeholder="${ph[i]||'장면 설명'}" value="${esc(s.desc)}"><button class="x" data-dels="${i}" aria-label="삭제">×</button></div>`).join('')}</div>
+      <button class="btn ghost sm" id="adds" type="button">+ 장면 추가</button>
+      <div class="hint">${D.kind==='photo'?'식순별·주요 장면별로 3~4장을 골라 붙이는 것을 권합니다.':'동영상은 편집을 마친 뒤 등록합니다. 장면별 내용을 적어 두면 찾기 쉽습니다.'}</div></div>
+    <div class="field"><label class="lb" for="f_summary">덧붙일 설명 <span class="muted" style="font-weight:400">선택. 누리집에 쓴 글을 붙여 넣어도 됩니다</span></label><textarea id="f_summary" data-f="summary" placeholder="예: 입학생 85명과 유치원 신입 원아 30명이 참석했다.">${esc(D.summary)}</textarea></div>
+    <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700">등록 뒤에 채우는 칸 (등록번호·보존장소)</summary>
+      <div class="field"><label class="lb" for="f_regno">문서등록번호</label><input type="text" id="f_regno" data-f="regno" placeholder="예: ○○초등학교-1234" value="${esc(D.regno)}"><div class="hint">K-에듀파인에 등록하면 나오는 번호입니다. 폴더명·색인목록에 쓰입니다.</div></div>
+      <div class="two"><div class="field"><label class="lb" for="f_card">단위과제카드</label><input type="text" id="f_card" data-f="card" value="${esc(D.card)}"></div>
+      <div class="field"><label class="lb" for="f_store">보존장소 (분리등록 시)</label><input type="text" id="f_store" data-f="store" placeholder="예: 교무실 캐비닛, 문서고" value="${esc(D.store)}"></div></div>
+      <div class="field"><label class="lb" for="f_media">담는 매체 (분리등록 시)</label><select id="f_media" data-f="media">${['CD-R','DVD-R','외장하드','USB','인화사진','앨범','기타'].map(m=>`<option ${D.media===m?'selected':''}>${m}</option>`).join('')}</select></div>
+    </details>
+    <div class="btnrow" style="margin-top:12px"><button class="btn danger sm" id="resetH" type="button">입력 지우기</button></div>
+  </section>
+  <section id="hout" style="scroll-margin-top:80px"></section>
+  <div class="hbar" id="hbar"><div class="wrap"><span class="pg"><b id="hbn">0/5</b> <span>칸 채움</span></span><button data-copy="title">제목 복사</button><button data-copy="body">본문 복사</button><button class="pri" id="hbgo">문안 보기</button></div></div>`;
+}
+let hObs=null;
+function bindHelper(){
+  const app=$('#app');
+  app.querySelectorAll('[data-seg]').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;D[s.dataset.seg]=b.dataset.v;saveDraft();s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderHelperOut()}));
+  app.querySelectorAll('[data-f]').forEach(el=>el.addEventListener('input',()=>{D[el.dataset.f]=el.value;saveDraft();renderHelperOut()}));
+  app.querySelectorAll('[data-p]').forEach(el=>el.addEventListener('input',()=>{D.people[+el.dataset.p][el.dataset.k]=el.value;saveDraft();renderHelperOut()}));
+  app.querySelectorAll('[data-s]').forEach(el=>el.addEventListener('input',()=>{D.scenes[+el.dataset.s].desc=el.value;saveDraft();renderHelperOut()}));
+  app.querySelectorAll('[data-delp]').forEach(b=>b.addEventListener('click',()=>{D.people.splice(+b.dataset.delp,1);if(!D.people.length)D.people.push({pos:'',name:'',loc:''});saveDraft();keepScroll(render)}));
+  app.querySelectorAll('[data-dels]').forEach(b=>b.addEventListener('click',()=>{D.scenes.splice(+b.dataset.dels,1);if(!D.scenes.length)D.scenes.push({desc:''});saveDraft();keepScroll(render)}));
+  $('#addp').addEventListener('click',()=>{D.people.push({pos:'',name:'',loc:''});saveDraft();keepScroll(render,'[data-p="'+(D.people.length-1)+'"]')});
+  $('#adds').addEventListener('click',()=>{D.scenes.push({desc:''});saveDraft();keepScroll(render,'[data-s="'+(D.scenes.length-1)+'"]')});
+  $('#resetH').addEventListener('click',()=>ask('입력한 내용을 모두 지울까요?','지우기',()=>{D=JSON.parse(JSON.stringify(DEF));saveDraft();render()}));
+  $('#hbgo').addEventListener('click',()=>$('#hout').scrollIntoView({behavior:'smooth'}));
+  if(hObs)hObs.disconnect();
+  const bar=$('#hbar');
+  try{hObs=new IntersectionObserver(es=>{es.forEach(en=>bar.classList.toggle('show',!en.isIntersecting&&en.boundingClientRect.top>0))});hObs.observe($('#hout'))}catch(e){bar.classList.add('show')}
+  renderHelperOut();
+}
+function keepScroll(fn,focusSel){const y=window.scrollY;fn();window.scrollTo(0,y);if(focusSel){const el=document.querySelector(focusSel);if(el)el.focus()}}
+function helperData(){
+  const kindW=D.kind==='photo'?'사진':'동영상';
+  const ev=D.event.trim()||'○○행사';
+  const scenes=D.scenes.map(s=>s.desc.trim()).filter(Boolean);
+  const people=D.people.filter(p=>p.pos.trim()||p.name.trim());
+  const pText=people.map(p=>`${p.pos.trim()} ${p.name.trim()}`.trim()+(p.loc.trim()?`(${p.loc.trim()})`:'')).join(', ');
+  const title=D.mode==='alone'?`${ev} ${kindW}(시청각기록물)`:`${ev} 결과 보고(시청각기록물 포함)`;
+  const when=fmtDate(D.date,D.time)||'○○○○. ○. ○.(○)';
+  const place=D.place.trim()||'○○';
+  const ga='가나다라마바사아자차카타파하';
+  // 판정
+  let split=false,why='';
+  if(D.kind==='video'){split=true;why='동영상'}
+  else if(D.big==='yes'){split=true;why='용량'}
+  const L=[];
+  if(D.mode==='report')L.push(`${eul(ev)} 다음과 같이 실시하였기에 그 결과를 보고합니다.`,'');
+  L.push(`1. 일시: ${when}`);
+  L.push(`2. 장소: ${place}`);
+  L.push(`3. 참석자(주요 인물): ${pText||'○○○(직위, 위치)'}`);
+  L.push(`4. 내용`);
+  if(scenes.length)scenes.forEach((s,i)=>L.push(`  ${ga[i]||'-'}. ${s}`));else L.push('  가. (진행 순서·장면별 내용)');
+  if(D.summary.trim())L.push('',D.summary.trim());
+  L.push('');
+  const files=scenes.length?scenes:['(장면)'];
+    if(D.mode==='report')L.push(`붙임  ${kindW} 파일 내용 요약`);
+  files.forEach((s,i)=>{
+    const lead=i===0?(D.mode==='report'?'      ':'붙임  '):'      ';
+    L.push(`${lead}${files.length>1?(i+1)+'. ':''}${ev} ${kindW}(${s}) 1부.${i===files.length-1?'  끝.':''}`);
+  });
+  const body=L.join('\n');
+  const yyyymmdd=ymd(D.date)||'YYYYMMDD';
+  const mainP=people[0]?(people[0].pos.trim()+people[0].name.trim()):'주요인물';
+  const safe=s=>s.replace(/[\\/:*?"<>|]/g,'').replace(/\s+/g,'');
+  const reg=D.regno.trim()||'등록번호';
+  const folder=safe(`${reg}_${yyyymmdd}_${ev}_${mainP}_${place}`);
+  const extName=!GJ?{}:{jpg:'jpg',bmp:'bmp',gif:'gif',tif:'tif',png:'jpg',heic:'jpg',etc:'jpg'}; const ext2=extName[D.fmt]||'jpg';
+  const fnames=files.map((s,i)=>safe(`${String(i+1).padStart(2,'0')}_${s}`)+'.'+(D.kind==='photo'?ext2:'mp4'));
+  const desc=`${when} ${place}. ${scenes.join(', ')}${pText?'. 주요 인물: '+pText:''}`;
+  return {kindW,ev,title,body,when,place,pText,scenes,files,split,why,folder,fnames,desc,reg,yyyymmdd};
+}
+
+function flowHTML(){
+  const v=D.kind==='video';
+  const opt=(f,val,label)=>`<button type="button" class="opt ${D[f]===val?'on':''}" data-set="${f}:${val}">${label}</button>`;
+  const fmtOk=['jpg','bmp','gif','tif'].includes(D.fmt);
+  const rows=[];
+  rows.push(`<div class="dq"><div class="qn">무엇을 등록하나요?</div><div class="ops">${opt('kind','photo','사진')}${opt('kind','video','동영상')}</div></div>`);
+  rows.push(`<div class="dq ${v?'skip':''}"><div class="qn">${GJ?'15MB를 넘는 파일이 있나요?':'용량이 커서 붙일 수 없나요?'}</div><div class="ops">${v?'<em>동영상은 바로 분리등록으로</em>':opt('big','no','아니요')+opt('big','yes','예')+opt('big','unknown','모르겠어요')}</div></div>`);
+  if(GJ)rows.push(`<div class="dq ${v?'skip':''}"><div class="qn">붙일 사진 형식은? <span class="tag gj">광주</span></div><div class="ops">${v?'<em>해당 없음</em>':`<button type="button" class="opt ${fmtOk?'on':''}" data-set="fmt:jpg">JPG·BMP·GIF·TIFF</button><button type="button" class="opt ${fmtOk?'':'on'}" data-set="fmt:heic">PNG·HEIC 등</button>`}</div></div>`);
+  return `<div class="dflow">${rows.join('')}${verdictHTML()}</div>`;
+}
+function verdictHTML(){
+  let v='';
+  if(D.kind==='video'){
+    v=`<div class="verdict info"><div><div class="big">기안문 작성 + 동영상은 첨부물 분리등록</div><div>기안문에 일시·장소·인물·내용을 적고, 동영상 파일은 매체에 담아 <b>첨부물 분리등록</b>(등록구분: 녹음·동영상류)합니다.</div><div class="gjonly"><div class="note gj" style="margin-bottom:0"><span class="tag gj">광주</span> 동영상 분리등록 때 ‘내용 요약’ 칸은 비워 둡니다(기안문 본문에 이미 작성).</div></div></div></div>`;
+  }else if(D.big==='no'){
+    const conv=GJ&&!['jpg','bmp','gif','tif'].includes(D.fmt);
+    v=`<div class="verdict ${conv?'warn':'ok'}"><div><div class="big">${conv?'JPG로 바꾼 뒤 기안문 붙임으로 등록':'기안문 붙임으로 등록하면 끝'}</div><div class="gjonly">15MB 이하 사진은 기안문에 붙여 ‘학교역사기록물관리(영구)’ 과제카드에 편철하면 매년 기록관리시스템으로 이관되어 영구 보존됩니다. 따로 CD에 담아 관리할 필요가 없습니다. <span class="tag gj">광주</span></div><div class="nogj">용량이 작은 사진은 기안문(전자문서)의 붙임으로 파일을 등록합니다.</div>${conv?`<div class="gjonly" style="margin-top:6px">BMP·JPG·GIF·TIFF 외 형식은 이관 때 오류가 날 수 있습니다.${D.fmt==='heic'?' 아이폰은 설정 › 카메라 › 포맷 › ‘높은 호환성’을 고르면 JPG로 찍힙니다.':''}</div>`:''}</div></div>`;
+  }else if(D.big==='yes'){
+    const conv2=GJ&&!['jpg','bmp','gif','tif'].includes(D.fmt);
+    v=`<div class="verdict warn"><div><div class="big">기안문 + 큰 파일은 첨부물 분리등록</div><div>기안문은 그대로 작성하고, 용량이 큰 사진은 CD·DVD 등에 담아 <b>첨부물 분리등록</b>(등록구분: 사진·필름류)합니다. 아래 「분리등록·보관할 때」를 펼쳐 쓰세요.</div>${conv2?`<div class="gjonly" style="margin-top:6px">기안문에 붙이는 사진은 JPG로 바꿔 붙이세요. BMP·JPG·GIF·TIFF 외 형식은 이관 때 오류가 날 수 있습니다. <span class="tag gj">광주</span></div>`:''}</div></div>`;
+  }else{
+    v=`<div class="verdict info"><div><div class="big">용량부터 확인하세요</div><div>파일을 마우스 오른쪽 버튼 › 속성(맥은 정보 가져오기)에서 크기를 봅니다. <span class="gjonly">붙일 사진 전체가 15MB 이하면 기안문 붙임, 넘으면 넘는 파일만 분리등록합니다.</span><span class="nogj">기안문에 붙일 수 있으면 붙임, 너무 크면 매체에 담아 분리등록합니다.</span></div></div></div>`;
+  }
+  return v;
+}
+function renderHelperOut(){
+  const o=$('#hout');if(!o)return;const H=helperData();
+  const f=$('#hflow');if(f)f.innerHTML=flowHTML();
+  const done=[D.event.trim(),D.date,D.place.trim(),D.people.some(p=>p.pos.trim()||p.name.trim()),H.scenes.length].filter(Boolean).length;
+  const n=$('#hbn');if(n)n.textContent=done+'/5';
+  const miss=[];if(!D.event.trim())miss.push('행사명');if(!D.date)miss.push('일시');if(!D.place.trim())miss.push('장소');if(!H.scenes.length)miss.push('장면별 내용');
+  const splitInfo=H.split?`
+  <h3>첨부물 분리등록 관리정보</h3>
+  <p class="muted" style="margin:0">K-에듀파인 › 문서등록대장 › 대상 문서 ☑ › 첨부물분리등록</p>
+  <table class="kv"><tr><th>분리등록 제목</th><td>${esc(H.ev+' '+H.kindW)}</td></tr><tr><th>등록구분</th><td>${D.kind==='photo'?'사진·필름류':'녹음·동영상류'}</td></tr><tr><th>기록물 형태</th><td>${esc(D.media)}</td></tr>
+  <tr><th>내용 요약</th><td>${D.kind==='video'&&GJ?'(비워 둠. 기안문 본문에 작성) <span class="tag gj">광주</span>':esc(H.desc)}<div class="muted nogj">생산일자(촬영일)를 반드시 포함합니다.</div></td></tr>
+  <tr><th>특수기록물</th><td>해당할 때만 체크</td></tr><tr><th>보존장소</th><td>${esc(D.store||'예: 교무실 캐비닛 또는 문서고')}</td></tr><tr><th>쪽수</th><td>${H.files.length} (파일 수)</td></tr></table>
+  <div class="btnrow"><button class="btn ghost sm" data-copy="split">관리정보 복사</button></div>`:'';
+  const tree=`시청각기록물관리/
+└─ ${D.card||'단위과제카드명'}/
+   └─ ${(D.date||'').slice(0,4)||'연도'}년/
+      └─ ${H.folder}/
+${H.fnames.map((f,i)=>`         ${i===H.fnames.length-1?'└─':'├─'} ${f}`).join('\n')}`;
+  const openMore=o.querySelector('details.more');const wasOpen=openMore?openMore.open:H.split;
+  o.innerHTML=`<h2>붙여 넣을 문안</h2>
+  ${miss.length?`<div class="note">아직 비어 있는 칸: <b>${miss.join(', ')}</b></div>`:''}
+  <div class="outmain">
+    <div class="outhead"><b>기안문 제목</b><button class="btn sm" data-copy="title">제목 복사</button></div>
+    <div class="out">${esc(H.title)}</div>
+    <div class="outhead"><b>기안문 본문</b><button class="btn sm" data-copy="body">본문 복사</button></div>
+    <div class="out">${esc(H.body)}</div>
+    <p class="muted" style="margin-bottom:0">편철: <b>${esc(D.card||'학교역사기록물관리')}</b> 과제카드 <span class="gjonly">· 카드가 보이지 않으면 학교 과제카드 담당자에게 업무담당자 추가를 요청하세요. <span class="tag gj">광주</span></span></p>
+  </div>
+  <details class="more" ${wasOpen?'open':''}><summary><span>분리등록·보관할 때 ${H.split?'<em>이번 건은 분리등록이 필요합니다</em>':''}</span></summary><div>
+    ${splitInfo}
+    <div class="outhead"><b>폴더명·파일명</b><button class="btn ghost sm" data-copy="folder">폴더명 복사</button></div>
+    <div class="tree">${esc(tree)}</div>
+    <p class="muted">등록번호는 K-에듀파인 등록 후 4단계의 ‘등록 뒤에 채우는 칸’에 넣으면 바뀝니다. 파일명 앞 번호는 이 사이트의 정리 제안입니다.</p>
+    <div class="outhead"><b>색인목록 한 줄</b></div>
+    <div class="tbl"><table><tr><th>등록번호</th><th>제목</th><th>${D.kind==='photo'?'사진 설명':'내용 요약'}</th>${D.kind==='photo'?'<th>사진 형태</th>':''}</tr><tr><td>${esc(D.regno||'(등록 후)')}</td><td>${esc(H.title)}</td><td>${esc(H.desc)}</td>${D.kind==='photo'?`<td>${D.media==='인화사진'||D.media==='앨범'?'인화사진':'디지털 파일'}</td>`:''}</tr></table></div>
+    <div class="btnrow"><button class="btn ghost" id="toIndex">내 색인목록에 추가</button><button class="btn ghost" data-go="index">내 색인목록 보기</button></div>
+  </div></details>`;
+  $('#toIndex').addEventListener('click',()=>{
+    const add=()=>{const list=LS.get(K.index,[]);
+      list.push({id:uid(),kind:D.kind,regno:D.regno.trim(),title:H.title,desc:H.desc,form:D.kind==='photo'?(D.media==='인화사진'||D.media==='앨범'?'인화사진':'디지털 파일'):'',note:'',date:D.date,card:D.card,folder:H.folder,saved:new Date().toISOString()});
+      LS.set(K.index,list);toast('내 색인목록에 추가했습니다 ('+list.length+'건)')};
+    if(miss.length)ask('비어 있는 칸('+miss.join(', ')+')이 있습니다. 그래도 추가할까요?','그래도 추가',add);else add();
+  });
+}
+document.addEventListener('click',e=>{
+  if(cur!=='helper')return;
+  const s=e.target.closest('[data-set]');
+  if(s){const [f,val]=s.dataset.set.split(':');D[f]=val;saveDraft();if(f==='kind')keepScroll(render);else renderHelperOut();return}
+  const c=e.target.closest('[data-copy]');if(!c)return;
+  const H=helperData();const k=c.dataset.copy;
+  if(k==='title')copyText(H.title);
+  else if(k==='body')copyText(H.body);
+  else if(k==='folder')copyText(H.folder);
+  else if(k==='split')copyText(`분리등록 제목: ${H.ev} ${H.kindW}\n등록구분: ${D.kind==='photo'?'사진·필름류':'녹음·동영상류'}\n기록물 형태: ${D.media}\n내용 요약: ${D.kind==='video'&&GJ?'(비워 둠)':H.desc}\n보존장소: ${D.store||''}\n쪽수: ${H.files.length}`);
+});
+
+/* ================= 내 색인목록 ================= */
+function vIndex(){
+  const list=LS.get(K.index,[]);
+  const years=[...new Set(list.map(x=>(x.date||'').slice(0,4)).filter(Boolean))].sort();
+  const imp='<label class="btn ghost" style="cursor:pointer">교직원 파일 합치기<input type="file" id="imp" accept=".json,application/json" multiple hidden></label>';
+  if(!list.length)return `${backBtn()}<h1>내 색인목록</h1>
+  <div class="ixempty"><svg class="ill" width="120" height="96" viewBox="0 0 120 96" aria-hidden="true"><path d="M14 36h92v52H14z" fill="#fff" stroke="#1D2633" stroke-width="2.5"/><path d="M14 36l10-20h72l10 20" fill="#DEE3E8" stroke="#1D2633" stroke-width="2.5" stroke-linejoin="round"/><rect x="44" y="52" width="32" height="14" rx="2" fill="#F8E6E3" stroke="#C0392B" stroke-width="2"/><path d="M50 59h20" stroke="#C0392B" stroke-width="2"/></svg><h2>아직 모은 건이 없습니다</h2><p class="muted">작성 도우미에서 ‘내 색인목록에 추가’를 누르면 이곳에 쌓입니다.</p>
+  <div class="btnrow" style="justify-content:center"><button class="btn" data-go="helper">작성 도우미로 첫 건 만들기</button>${imp}</div>
+  <p class="muted" style="margin:0">기록물관리책임자라면 교직원이 보낸 파일을 바로 합칠 수 있습니다.</p></div>`;
+  const sec=(kind,label)=>{const L=list.filter(x=>x.kind===kind);if(!L.length)return '';return `<h2>${label} <span class="muted">${L.length}건</span></h2><div class="tbl"><table><tr><th>등록번호</th><th>제목</th><th>${kind==='photo'?'사진 설명':'내용 요약'}</th>${kind==='photo'?'<th>사진 형태</th>':''}<th>비고</th><th></th></tr>${L.map(x=>`<tr data-id="${x.id}"><td><input data-e="regno" value="${esc(x.regno)}" placeholder="등록 후 입력"></td><td>${esc(x.title)}</td><td style="min-width:200px">${esc(x.desc)}</td>${kind==='photo'?`<td>${esc(x.form)}</td>`:''}<td><input data-e="note" value="${esc(x.note)}"></td><td><button class="x" data-del="${x.id}" aria-label="삭제">×</button></td></tr>`).join('')}</table></div>`};
+  return `${backBtn()}<h1>내 색인목록</h1><p class="lead">이 기기에 ${list.length}건이 모여 있습니다.</p>
+  <div class="g2 ixcols">
+    <div class="ixbox"><h3>교직원</h3><p>파일로 내보내 기록물관리책임자에게 보내세요.</p><button class="btn" id="exp">파일로 내보내기</button></div>
+    <div class="ixbox"><h3>기록물관리책임자</h3><p>교직원 파일을 합친 뒤 인쇄하거나 엑셀로 받습니다.</p><div class="btnrow" style="margin:0">${imp}<button class="btn ghost" id="csv">엑셀용 CSV</button><button class="btn ghost" id="prt">인쇄 준비</button></div></div>
+  </div>
+  <div class="note pcnote">합치기·인쇄는 PC에서 하세요.</div>
+  <div class="card" id="pset" hidden><h3>색인목록 인쇄</h3>
+    <div class="two"><div class="field"><label class="lb" for="yr">생산연도</label><select id="yr"><option value="">전체</option>${years.map(y=>`<option>${y}</option>`).join('')}</select></div><div class="field"><label class="lb" for="ix_c">분류번호</label><input type="text" id="ix_c"></div></div>
+    <div class="field"><label class="lb" for="ix_t">기록물철 제목</label><input type="text" id="ix_t" placeholder="예: 학교역사기록물관리"></div>
+    <div class="btnrow"><button class="btn" id="doprt">인쇄하기</button></div></div>
+  ${sec('photo','사진·필름류')}${sec('video','녹음·동영상류')}
+  <p class="src">공용 PC라면 작업 후 기록을 지우세요. 작성 도우미 입력값과 색인목록에는 인물 이름이 들어갑니다. <button class="btn danger sm" id="wipe" style="margin-left:6px">이 PC 기록 지우기</button></p>`;
+}
+function bindIndex(){
+  const app=$('#app');const on=(id,ev,fn)=>{const el=document.getElementById(id);if(el)el.addEventListener(ev,fn)};
+  app.querySelectorAll('[data-e]').forEach(el=>el.addEventListener('change',()=>{const id=el.closest('tr').dataset.id;const L=LS.get(K.index,[]);const x=L.find(i=>i.id===id);if(x){x[el.dataset.e]=el.value;LS.set(K.index,L);toast('저장했습니다')}}));
+  app.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>ask('이 건을 지울까요?','지우기',()=>{LS.set(K.index,LS.get(K.index,[]).filter(i=>i.id!==b.dataset.del));keepScroll(render)})));
+  on('exp','click',()=>{const L=LS.get(K.index,[]);if(!L.length){toast('내보낼 건이 없습니다');return}const d=new Date();download(`시청각기록물_색인_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:'school-records-glance',v:1,entries:L},null,1),'application/json')});
+  on('imp','change',async e=>{
+    const files=[...e.target.files];let add=0,bad=0;const L=LS.get(K.index,[]);const ids=new Set(L.map(x=>x.id));
+    for(const f of files){try{const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.entries;if(!Array.isArray(arr))throw 0;arr.forEach(x=>{if(x&&x.id&&x.title&&!ids.has(x.id)){L.push({id:String(x.id),kind:x.kind==='video'?'video':'photo',regno:String(x.regno||''),title:String(x.title),desc:String(x.desc||''),form:String(x.form||''),note:String(x.note||''),date:String(x.date||''),card:String(x.card||''),folder:String(x.folder||''),saved:String(x.saved||'')});ids.add(x.id);add++}})}catch(err){bad++}}
+    LS.set(K.index,L);render();toast(`${add}건을 합쳤습니다`+(bad?` (읽지 못한 파일 ${bad}개)`:''));
+  });
+  const filtered=()=>{const y=($('#yr')||{}).value||'';return LS.get(K.index,[]).filter(x=>!y||(x.date||'').startsWith(y))};
+  on('csv','click',()=>{const L=filtered();if(!L.length){toast('건이 없습니다');return}
+    const q=s=>'"'+String(s||'').replace(/"/g,'""')+'"';
+    const rows=[['구분','일련번호','등록번호','제목','사진 설명/내용 요약','사진 형태','비고','생산일자']];
+    ['photo','video'].forEach(k=>L.filter(x=>x.kind===k).sort(byDate).forEach((x,i)=>rows.push([k==='photo'?'사진·필름류':'녹음·동영상류',i+1,x.regno,x.title,x.desc,x.form,x.note,x.date])));
+    download('시청각기록물_색인목록.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv;charset=utf-8')});
+  on('prt','click',()=>{const ps=$('#pset');ps.hidden=!ps.hidden;if(!ps.hidden)ps.scrollIntoView({block:'nearest'})});
+  on('doprt','click',()=>{const L=filtered();if(!L.length){toast('인쇄할 건이 없습니다');return}
+    const t=esc($('#ix_t').value),c=esc($('#ix_c').value),y=esc($('#yr').value);
+    const page=(k)=>{const A=L.filter(x=>x.kind===k).sort(byDate);if(!A.length)return '';
+      return `<div class="pg"><h2>시청각기록물 색인목록 (${k==='photo'?'사진·필름류':'녹음·동영상류'})</h2><div class="meta"><span>기록물철 제목: ${t}</span><span>분류번호: ${c}</span><span>(생산연도: ${y})</span></div><table><tr><th style="width:7%">일련<br>번호</th><th style="width:16%">등록번호</th><th style="width:22%">제목</th><th>${k==='photo'?'사진 설명':'내용 요약'}</th>${k==='photo'?'<th style="width:10%">사진 형태</th>':''}<th style="width:10%">비고</th></tr>${A.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.regno)}</td><td style="text-align:left">${esc(x.title)}</td><td style="text-align:left">${esc(x.desc)}</td>${k==='photo'?`<td>${esc(x.form)}</td>`:''}<td>${esc(x.note)}</td></tr>`).join('')}</table></div>`};
+    doPrint(page('photo')+page('video'))});
+  on('wipe','click',()=>ask('이 기기에 저장된 작성 도우미 입력값, 색인목록, 점검표 체크 기록을 모두 지웁니다. 계속할까요?','모두 지우기',()=>{[K.index,K.draft,K.chk].forEach(LS.del);D=JSON.parse(JSON.stringify(DEF));render();toast('지웠습니다')}));
+}
+const byDate=(a,b)=>(a.date||'').localeCompare(b.date||'')||(a.saved||'').localeCompare(b.saved||'');
+function doPrint(html){$('#printArea').innerHTML=html;setTimeout(()=>window.print(),60)}
+
+/* ================= 책임자 ================= */
+const PDUE={sort:'2월 말',report:'5월 31일'};
+const CGRP={vault:[['보안',0,2],['비치 대장',3,5],['시설·장비',6,7],['보존 환경',8,10]],sort:[['편철·등록',0,1],['실물·공개 확인',2,3],['마무리',4,6]],report:[['준비',0,0],['유형별 목록',1,5],['통보',6,6]],transfer:[['협의·통보',0,1],['교직원 인계',2,3],['이관',4,5]]};
+function dueDate(id){const t=new Date();t.setHours(0,0,0,0);const y=t.getFullYear();const mk=yy=>id==='sort'?new Date(yy,2,0):new Date(yy,4,31);let d=mk(y);if(d<t)d=mk(y+1);return {d,days:Math.round((d-t)/86400000)}}
+const fmtD=d=>`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}.`;
+function nextAction(p){const all=LS.get(K.chk,{});const s=all[p.id+'.'+year()]||[];const i=p.checks.findIndex((_,k)=>!s.includes(k));return i<0?null:p.checks[i]}
+function status(p){const pr=procProg(p);const nx=nextAction(p);if(!pr[0])return `<span class="nx">시작 전 · 할 일 ${pr[1]}가지</span>`;if(!nx)return `<span class="nx"><em>올해 완료</em></span>`;return `<span class="nx">${pr[0]}/${pr[1]} 완료 · 다음: <em>${esc(nx)}</em></span>`}
+const mbar=p=>{const pr=procProg(p);return `<span class="mbar ${pr[0]===pr[1]?'done':''}"><i style="width:${pr[1]?pr[0]/pr[1]*100:0}%"></i></span>`};
+function vMgr(){
+  const now=new Date();const m=now.getMonth()+1;
+  const dues=['sort','report'].map(id=>({id,...dueDate(id),p:PROCS.find(x=>x.id===id)})).sort((a,b)=>a.days-b.days);const nd=dues[0];
+  let done=0,tot=0;PROCS.forEach(p=>{const pr=procProg(p);done+=pr[0];tot+=pr[1]});
+  return `${backBtn('처음으로')}<h1>기록물관리책임자</h1><p class="lead">책임자의 일은 1년에 몇 번 몰려 있습니다. 다음 마감부터 확인하세요.</p>
+  <div class="ystrip">
+    <div class="ynext">다음 마감은 <b>${nd.p.title.replace(/\s*\(.*\)$/,'')}</b>, ${fmtD(nd.d)}까지 <b>${nd.days}일</b> 남았습니다.</div>
+    <div class="ym">${[...Array(12)].map((_,k)=>{const mm=(m-1+k)%12+1;return `<div class="${k===0?'now':''} ${mm===2||mm===5?'due':''}" title="${mm}월">${mm}<span class="mw">월</span></div>`}).join('')}</div>
+    <p class="muted" style="margin:0 0 4px">이번 달부터 12달입니다. 붉은 점이 마감이 있는 달입니다.</p>
+    <div class="ytot"><span>올해 점검 ${done} / ${tot}</span><span class="mbar"><i style="width:${tot?done/tot*100:0}%"></i></span></div>
+  </div>
+  <div class="favp">
+    <button class="fp ink" data-go="procs"><span class="ico">${PIC('checklist',30)}</span><span><b>절차 카드</b><span class="s">${PROCS.length}가지, 체크하며 진행</span></span></button>
+    <button class="fp" data-go="cal"><span class="ico">${PIC('calendar',30)}</span><span><b>연간 일정표</b><span class="s">몰리는 달과 일이 생기면 할 일</span></span></button>
+    <button class="fp amb" data-go="forms"><span class="ico">${PIC('form',30)}</span><span><b>서식</b><span class="s">문서고 표시·대장·점검표</span></span></button>
+    <button class="fp" data-go="index"><span class="ico">${PIC('index',30)}</span><span><b>색인목록 합치기</b><span class="s">교직원 파일을 모아 인쇄</span></span></button>
+  </div>
+  <a href="#" class="tlink" data-go="staff">교직원 안내 화면 보기 ›</a>
+  <div class="note" style="margin-top:16px">보존기간은 「학교 및 교육(행정)기관 공통업무 보존기간 준칙」을 따릅니다. 2026년 1월 개정 안내가 있었으니 최신 준칙을 확인하세요. 이 사이트는 보존기간 판단을 다루지 않습니다.</div>`;
+}
+const tgtOf=c=>c.p?'proc/'+c.p:c.tp?'topic/'+c.tp:c.go;
+const GANTT=[['전년도 기록물 정리',1,2,'proc/sort','m','2월 말까지'],['학년도 말 대장·일지 등록',2,2,'topic/hakjeok','s','정정대장·졸업대장·급식일지'],['책임자 지정·과제카드 정비',3,3,'proc/appoint','m','새 학년'],['생산현황 통보',5,5,'proc/report','m','5월 31일까지'],['올해 기록물 종결',12,12,'topic/filing','s','12월 31일']];
+function vCal(){
+  const m=new Date().getMonth()+1;
+  return `${backBtn()}<h1>연간 일정표</h1><p class="lead">붉은 막대는 책임자, 검은 막대는 교직원의 일입니다. 분홍 세로칸이 이번 달입니다.</p>
+  <div class="gantt">
+    <div class="gm">${[...Array(12)].map((_,i)=>`<span class="${i+1===m?'cur':''}">${i+1}월</span>`).join('')}</div>
+    ${GANTT.map(g=>`<div class="grow"><div class="gl"><b data-go="${g[3]}">${g[0]}</b><span>${g[5]}</span></div><div class="gb">${[...Array(12)].map((_,i)=>`<i class="${i+1===m?'cur':''}" style="grid-row:1;grid-column:${i+1}"></i>`).join('')}<a href="#" class="${g[4]}" data-go="${g[3]}" style="grid-column:${g[1]}/${g[2]+1}" aria-label="${g[0]}"></a></div></div>`).join('')}
+  </div>
+  <h2>날짜 없이, 일이 생기면</h2>
+  <div class="trs">${CAL.filter(c=>c.m===0).map(c=>`<button class="tr" data-go="${tgtOf(c)}"><span class="w"><span class="ico">${PIC(c.p=='vault'?'clock':c.go=='helper'?'av':c.tp=='pub'?'pub':'org',22)}</span>${esc(c.tr||c.when)}</span><b>${esc(c.t)}</b><span>${esc(c.d)}</span></button>`).join('')}</div>`;
+}
+function bindCal(){}
+function vProcs(){
+  const dues=['sort','report'].map(id=>({id,...dueDate(id),p:PROCS.find(x=>x.id===id)})).sort((a,b)=>a.days-b.days);
+  const rest=[['transfer','기록관과'],['dispose','기록관과'],['reclass','기록관과'],['vault','늘'],['appoint','늘'],['read','늘'],['standard','늘'],['artifactmg','늘']];
+  return `${backBtn()}<h1>절차 카드</h1><p class="lead">점검 항목은 체크하면 이 기기에 연도별로 저장됩니다.</p>
+  <section class="shelf"><h2>마감이 있는 일</h2><div class="g2">${dues.map(x=>`<button class="dtile" data-go="proc/${x.id}"><span class="row1"><span class="dd">D-${x.days}</span><span class="ico">${PIC(x.id,28)}</span></span><span class="dt">${fmtD(x.d)}까지</span><b>${esc(x.p.title.replace(/\s*\(.*\)$/,''))}</b>${status(x.p)}${mbar(x.p)}</button>`).join('')}</div></section>
+  <section class="shelf"><h2>그 밖의 일<small>기록관과 주고받는 일, 늘 하는 일</small></h2><div class="g4">${rest.map(([id,g])=>{const p=PROCS.find(x=>x.id===id);return `<button class="stile" data-go="proc/${id}"><span class="ico">${PIC(id,24)}</span><small>${g==='늘'?'늘 하는 일':'기록관과 주고받는 일'}</small><b>${esc(p.title)}</b>${status(p)}${mbar(p)}</button>`}).join('')}</div></section>`;
+}
+const year=()=>new Date().getFullYear();
+function procProg(p){const all=LS.get(K.chk,{});const s=(all[p.id+'.'+year()])||[];return [p.checks.filter((_,i)=>s.includes(i)).length,p.checks.length]}
+function gauges(){
+  const G=[['온도','20±2℃',10,30,18,22,'10℃','30℃'],['습도','50±5%',20,80,45,55,'20%','80%'],['조도','100~300lux',0,500,100,300,'0','500lux']];
+  return `<div class="card"><h3>보존 환경 기준</h3><div class="gauges">${G.map(g=>{const L=(g[4]-g[2])/(g[3]-g[2])*100,W=(g[5]-g[4])/(g[3]-g[2])*100;return `<div class="gauge"><div class="gl">${g[0]}<span>${g[1]}</span></div><div class="bar"><div class="ok" style="left:${L}%;width:${W}%"></div></div><div class="sc"><span>${g[6]}</span><span>${g[7]}</span></div></div>`}).join('')}</div><p class="muted" style="margin:0">초록 구간을 유지합니다. 온·습도계는 문서고마다 1대 둡니다. ${ref('지침 4.2.10 표 3')}</p></div>`;
+}
+function vProc(id){
+  const p=PROCS.find(x=>x.id===id);if(!p)return vProcs();
+  const chk=(c,i)=>`<label class="chk"><input type="checkbox" data-i="${i}"><span>${esc(c)}</span></label>`;
+  const G=CGRP[id];
+  const body=G?`<div class="cgroups">${G.map(g=>`<div class="cgroup" data-g="${g[1]}-${g[2]}"><h4>${g[0]}<em></em></h4>${p.checks.slice(g[1],g[2]+1).map((c,k)=>chk(c,g[1]+k)).join('')}</div>`).join('')}</div>`
+    :`<div class="cgroups">${p.checks.map((c,i)=>`<div class="cgroup">${chk(c,i)}</div>`).join('')}</div>`;
+  const dd=PDUE[id]?dueDate(id):null;
+  return `${backBtn()}${dd?`<span class="due">${fmtD(dd.d)}까지 · D-${dd.days}</span>`:''}<div class="phead ${dd?'due':''}"><span class="ico">${PIC(p.id,30)}</span><h1>${esc(p.title)}</h1></div><p class="lead">${esc(p.intro)}</p>
+  ${id==='vault'?gauges():''}
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${year()}년 점검</b><span class="muted" id="pcount"></span></div><div class="progress"><i id="pbar"></i></div>
+  <div id="checks">${body}</div>
+  <div class="btnrow"><button class="btn ghost sm" id="pclear">체크 초기화</button></div></div>
+  ${p.more?`<div class="card">${fillLinks(p.more)}</div>`:''}
+  <p class="src">근거: ${esc(p.ref)}</p>`;
+}
+function bindProc(id){
+  const p=PROCS.find(x=>x.id===id);if(!p)return;const key=p.id+'.'+year();
+  const sync=()=>{const all=LS.get(K.chk,{});const s=all[key]||[];document.querySelectorAll('#checks input').forEach(cb=>{const on=s.includes(+cb.dataset.i);cb.checked=on;cb.parentElement.classList.toggle('done',on)});
+    document.querySelectorAll('.cgroup[data-g]').forEach(g=>{const [a,b]=g.dataset.g.split('-').map(Number);let n=0;for(let i=a;i<=b;i++)if(s.includes(i))n++;g.querySelector('h4 em').textContent=`${n}/${b-a+1}`});
+    const n=p.checks.filter((_,i)=>s.includes(i)).length;$('#pcount').textContent=`${n} / ${p.checks.length}`;$('#pbar').style.width=(n/p.checks.length*100)+'%'};
+  $('#checks').addEventListener('change',e=>{const i=+e.target.dataset.i;const all=LS.get(K.chk,{});let s=all[key]||[];s=e.target.checked?[...new Set([...s,i])]:s.filter(x=>x!==i);all[key]=s;LS.set(K.chk,all);sync()});
+  $('#pclear').addEventListener('click',()=>{const all=LS.get(K.chk,{});delete all[key];LS.set(K.chk,all);sync()});
+  sync();
+}
+
+/* ================= 서식 ================= */
+const FKEY={B1:['보관장소','보존기간','이관일자'],B2:['반출일자','반입일자','반출 사유'],B3:['열람일자','열람자','열람 방법'],B4:['출입일시','성명','퇴실일시'],E2:['유형','재질','수량'],IX:['등록번호','제목','사진 설명']};
+function fthumb(id){
+  const ink='#1D2633',ln='#B9C3CC';let g='';
+  const paper='<rect x="1" y="1" width="118" height="82" fill="#fff" stroke="'+ln+'"/>';
+  if(FKEY[id]){const k=FKEY[id];g+=`<rect x="36" y="6" width="48" height="4" fill="${ink}"/>`;k.forEach((t,i)=>{g+=`<rect x="${8+i*34.7}" y="15" width="34.7" height="13" fill="#E3E8EC" stroke="${ink}" stroke-width=".7"/><text x="${8+i*34.7+17.3}" y="24" font-size="7" font-weight="800" text-anchor="middle" fill="${ink}">${t}</text>`});for(let r=0;r<5;r++)g+=`<rect x="8" y="${28+r*9}" width="104" height="9" fill="none" stroke="${ln}" stroke-width=".7"/>`;for(let c=1;c<3;c++)g+=`<line x1="${8+c*34.7}" y1="28" x2="${8+c*34.7}" y2="73" stroke="${ln}" stroke-width=".7"/>`}
+  else if(id==='A')g+=`<rect x="20" y="10" width="80" height="44" fill="#fff" stroke="${ink}" stroke-width="2"/><text x="60" y="38" font-size="13" font-weight="900" text-anchor="middle" fill="${ink}" letter-spacing="2">제한구역</text><rect x="34" y="60" width="52" height="16" fill="#fff" stroke="${ink}"/><line x1="34" y1="68" x2="86" y2="68" stroke="${ln}"/>`;
+  else if(id==='C'){g+=`<rect x="36" y="6" width="48" height="4" fill="${ink}"/>`;['보안대책','보안교육','대장 비치','보안서약서','독립공간','이중잠금'].forEach((t,r)=>{g+=`<rect x="12" y="${15+r*10}" width="6" height="6" fill="#fff" stroke="${ink}" stroke-width=".9"/><text x="24" y="${20.5+r*10}" font-size="7" fill="${ink}">${t}</text>`})}
+  else if(id==='D'){g+=`<rect x="36" y="6" width="48" height="4" fill="${ink}"/>`;[['회의명',8],['일시·장소',8],['참석자',9],['상정 안건',10],['발언요지',14],['결정사항',10]].forEach(([t,h],i,a)=>{const y=15+a.slice(0,i).reduce((s,x)=>s+x[1],0);g+=`<rect x="8" y="${y}" width="104" height="${h}" fill="none" stroke="${ln}" stroke-width=".7"/><rect x="8" y="${y}" width="32" height="${h}" fill="#E3E8EC" stroke="${ln}" stroke-width=".7"/><text x="24" y="${y+h/2+2.4}" font-size="6.4" font-weight="800" text-anchor="middle" fill="${ink}">${t}</text>`})}
+  else if(id==='E1'){g+=`<rect x="36" y="6" width="48" height="4" fill="${ink}"/>`;['등록번호','제목','생산부서','수량·크기','서가위치'].forEach((t,r)=>{g+=`<rect x="8" y="${15+r*12}" width="30" height="12" fill="#E3E8EC" stroke="${ln}" stroke-width=".7"/><text x="23" y="${23+r*12}" font-size="6.4" font-weight="800" text-anchor="middle" fill="${ink}">${t}</text><rect x="38" y="${15+r*12}" width="36" height="12" fill="none" stroke="${ln}" stroke-width=".7"/>`});g+=`<rect x="78" y="15" width="34" height="60" fill="#F1F4F6" stroke="${ink}" stroke-width=".8"/><path d="M84 66l8-12 6 8 4-5 6 9z" fill="${ln}"/>`}
+  return `<svg viewBox="0 0 120 84" aria-hidden="true">${paper}${g}</svg>`;
+}
+function vForms(){
+  const tile=f=>{const m=f.title.match(/^부속서 ([A-E](?:\.\d)?)\.?\s*(.*)$/);const code=m?'부속서 '+m[1]:'이 사이트 서식';const name=m?m[2]:f.title;return `<button class="ftile" data-go="${f.id==='IX'?'index':'form/'+f.id}"><span class="th">${fthumb(f.id)}</span><span class="fx"><small>${code}</small><b>${esc(name)}</b></span></button>`};
+  const pick=ids=>ids.map(id=>tile(FORMS.find(f=>f.id===id))).join('');
+  return `${backBtn()}<h1>서식</h1><p class="lead">지침 부속서의 예시 서식을 인쇄용으로 옮겼습니다. 모양을 보고 골라 학교 사정에 맞게 고쳐 쓰세요.</p><div class="note pcnote">인쇄는 PC에서 하세요.</div>
+  <section class="shelf"><h2>문서고에 두는 것<small>표시·대장·점검표</small></h2><div class="g3">${pick(['A','B1','B2','B3','B4','C'])}</div></section>
+  <section class="shelf"><h2>그 밖의 서식<small>회의록·행정박물·시청각</small></h2><div class="g3">${pick(['D','E1','E2','IX'])}</div></section>`;
+}
+function formHTML(id,forPrint){
+  const f=FORMS.find(x=>x.id===id);
+  if(FORM_TABLE[id]){const T=FORM_TABLE[id];return `<h2>${esc(f.title.replace(/^부속서 /,''))}</h2><div class="${forPrint?'':'tbl'}"><table><tr>${T.h.map(x=>`<th>${x}</th>`).join('')}</tr>${[...Array(forPrint?T.rows:3)].map((_,i)=>`<tr>${T.h.map((_,j)=>`<td>${j===0?i+1:'&nbsp;'}</td>`).join('')}</tr>`).join('')}</table></div>`}
+  if(id==='A')return forPrint?`<div class="pg"><div class="sign">제한구역</div></div><div class="pg"><table class="sub"><tr><th colspan="2">제한구역 관리책임자</th></tr><tr><th>정</th><td style="height:28px"></td></tr><tr><th>부</th><td style="height:28px"></td></tr></table><div style="border:2px solid #000;width:15cm;margin:30px auto;padding:30px 0;text-align:center;font-size:30px;font-weight:800">관계직원 외 출입을 금함</div></div>`:
+    `<div class="card" style="text-align:center"><div style="border:3px solid var(--ink);display:inline-block;padding:30px 40px;font-size:34px;font-weight:900;letter-spacing:10px">제한구역</div><p class="muted">필수 · 15cm × 30cm</p><table class="kv" style="max-width:300px;margin:0 auto"><tr><th colspan="2" style="text-align:center;width:auto">제한구역 관리책임자</th></tr><tr><th>정</th><td></td></tr><tr><th>부</th><td></td></tr></table><p class="muted">필수 · 3cm × 9cm</p><div style="border:2px solid var(--ink);display:inline-block;padding:14px 24px;font-weight:800;font-size:20px">관계직원 외 출입을 금함</div><p class="muted">선택 · 10cm × 30cm</p></div>`;
+  if(id==='C'){const R=[['보안제도 운영','연도별 자체 보안대책 수립 여부'],['','기록물관리책임자 및 담당자 보안교육 이수 여부'],['','출입대장 및 반출·반입대장 비치 여부'],['','외부인원 출입 시 보안서약서 징구 여부'],['시설보안','독립공간 확보 여부'],['','이중잠금 여부'],['','제한구역 표시 여부']];
+    return `<h2>문서고 보안관리 체크리스트</h2><div class="${forPrint?'':'tbl'}"><table><tr><th>구분</th><th>점검항목</th><th>확인</th><th>비고</th></tr>${R.map(r=>`<tr><td>${r[0]}</td><td style="text-align:left">${r[1]}</td><td style="width:60px">□</td><td style="width:90px"></td></tr>`).join('')}</table></div>`}
+  if(id==='D'){const R=[['회 의 명','○○○위원회 제○차 회의'],['개최부서(기관)','○○초등학교'],['일 시','○○○○년 ○○월 ○○일 00:00~00:00'],['장 소','○○실'],['참석자 명단','출석위원: <br>출석공무원: <br>작성자: '],['회의진행순서','1. 개회<br>2. 회의안건 상정 및 토의<br>3. 폐회'],['상 정 안 건','1.<br>2.<br>3.'],['발 언 요 지','o 발언자성명(직위) : 발언요지<br>o 발언자성명(직위) : 발언요지<br>※ 속기록 또는 녹음기록인 경우 별첨 표시'],['결정사항 및 표결내용','o 결정사항 : 안건 ○○에 대하여 ○○○ 결정함<br>o 표결내용 : 안건 ○○에 대하여 ○○○와 같이 표결함'],['비 고','기타 회의 운영과 관련한 참고사항']];
+    return `<h2>회의록</h2><div class="${forPrint?'':'tbl'}"><table>${R.map(r=>`<tr><th style="width:24%">${r[0]}</th><td style="text-align:left;height:${forPrint?'auto':'auto'}">${r[1]}</td></tr>`).join('')}</table></div>`}
+  if(id==='E1'){return `<h2>행정박물 관리대장</h2><div class="${forPrint?'':'tbl'}"><table><tr><th colspan="4">식별정보</th></tr><tr><th>등록번호</th><td></td><th>관련번호</th><td></td></tr><tr><th>유형분류</th><td></td><th>재질분류</th><td></td></tr><tr><th colspan="2">관리정보</th><th colspan="2">이미지</th></tr>${['제목','생산(입수)부서','생산일자','종료일자','입수일자','생산(입수)경위','수량','크기','주기','비고','서가위치','보존(보관)장소'].map((x,i)=>`<tr><th>${x}</th><td style="min-width:140px"></td>${i===0?`<td colspan="2" rowspan="12" style="min-width:160px;color:#999">사진 붙이는 곳</td>`:''}</tr>`).join('')}</table></div>`}
+  return '';
+}
+function vForm(id){
+  const f=FORMS.find(x=>x.id===id);if(!f)return vForms();
+  if(id==='IX'){return vIndex()}
+  const T=FORM_TABLE[id];const land=T&&T.land;
+  return `${backBtn()}<h1>${esc(f.title)}</h1><p class="lead">${esc(f.d)}. 인쇄하면 아래 모양 그대로 A4 ${land?'가로':'세로'} 한 장에 나옵니다.</p>
+  <div class="btnrow"><button class="btn" id="fprint">인쇄</button>${id==='D'?`<a class="btn ghost" href="${SITES.doc[1]}" target="_blank" rel="noopener">회의록 작성 연습하기</a>`:''}</div>
+  <div class="note pcnote">인쇄는 PC에서 하세요.</div>
+  <div class="a4 ${land?'land':''}" id="a4"><div class="a4in" id="a4in" style="width:${land?1100:780}px">${formHTML(id,id!=='A')}</div></div>
+  <p class="src">출처: 「2025년 학교기록물 관리 지침」 부속서 (예시)</p>`;
+}
+function fitA4(){const a=$('#a4'),i=$('#a4in');if(!a||!i)return;const W=parseFloat(i.style.width);i.style.transform=`scale(${a.clientWidth/W})`}
+window.addEventListener('resize',fitA4);
+function bindForm(id){fitA4();const b=$('#fprint');if(!b)return;b.addEventListener('click',()=>{let h=formHTML(id,true);const T=FORM_TABLE[id];if(T&&T.land)h=`<style>@page{size:A4 landscape}</style>`+h;doPrint(id==='A'?h:`<div class="pg">${h}</div>`)})}
+
+/* ================= 답변 판 ================= */
+let askFn=null;
+function ask(msg,yes,fn){askFn=fn;openDrawer(`<h2 style="font-size:19px;margin-top:34px">${esc(msg)}</h2><div class="btnrow"><button class="btn danger" data-askyes>${esc(yes)}</button><button class="btn ghost" data-dclose>취소</button></div>`)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-askyes]')){const f=askFn;askFn=null;closeDrawer();if(f)f()}});
+let lastFocus=null;
+function openDrawer(html){const d=$('#drawer');$('#dbody').innerHTML=html;if(!d.classList.contains('open'))lastFocus=document.activeElement;d.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>d.querySelector('.dpanel').focus(),20)}
+function closeDrawer(){const d=$('#drawer');if(!d||!d.classList.contains('open'))return;d.classList.remove('open');document.body.style.overflow='';document.querySelectorAll('.jc.sel').forEach(x=>x.classList.remove('sel'));if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-dclose]')){closeDrawer();return}const j=e.target.closest('[data-jopen]');if(j){openJudge(+j.dataset.jopen)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const el=document.getElementById(b.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+$('#hsearch').addEventListener('click',()=>go('search'));
+
+/* ================= 시작 ================= */
+let saved='home';try{saved=(history.state&&history.state.v)||SS.get(K.view)||'home'}catch(e){}
+H('replaceState',{v:'home',d:0,guard:true});
+cur=saved;H('pushState',{v:cur,d:1});
+render();
+})();
+</script>
+</body>
+</html>
